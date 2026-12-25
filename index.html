@@ -1,0 +1,845 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Petroleum Engineering Compendium — خلاصه جامع مهندسی نفت</title>
+<style>
+  :root {
+    --bg: #f1f5f9;
+    --card: #ffffff;
+    --text: #0f172a;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --primary: #2563eb;
+    --formula-text: #1e3a8a;
+    --unit-text: #047857;
+    --fav: #e11d48;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: 'Vazirmatn', 'Tahoma', 'Segoe UI', system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.65;
+  }
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: rgba(255,255,255,0.95);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+    padding: 10px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+  }
+  .brand-title { font-size: 1.08rem; font-weight: 800; color: #0f172a; }
+  .brand-sub { font-size: 0.78rem; color: var(--muted); }
+  .header-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .btn {
+    border: 1px solid var(--border);
+    background: #fff;
+    color: var(--text);
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-size: 0.82rem;
+    cursor: pointer;
+    font-family: inherit;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    transition: all 0.15s;
+  }
+  .btn:hover { background: #f8fafc; border-color: #cbd5e1; }
+  .btn-primary { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .btn-primary:hover { background: #1d4ed8; }
+  .container { max-width: 1320px; margin: 0 auto; padding: 20px; }
+
+  /* Home 10-card Grid */
+  .home-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(245px, 1fr));
+    gap: 16px;
+    margin-top: 10px;
+  }
+  .subject-tile {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 18px;
+    cursor: pointer;
+    transition: transform 0.18s, box-shadow 0.18s;
+    border-top: 4px solid var(--tile-color, var(--primary));
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 155px;
+  }
+  .subject-tile:hover { transform: translateY(-3px); box-shadow: 0 10px 24px rgba(15,23,42,0.08); }
+  .tile-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+  .tile-icon { font-size: 1.5rem; }
+  .tile-count {
+    font-size: 0.76rem;
+    font-weight: 700;
+    background: #f1f5f9;
+    color: #334155;
+    padding: 2px 9px;
+    border-radius: 999px;
+  }
+  .tile-en { font-size: 1.12rem; font-weight: 800; color: #0f172a; direction: ltr; text-align: right; }
+  .tile-fa { font-size: 0.86rem; font-weight: 600; color: var(--tile-color, var(--primary)); margin-top: 2px; }
+  .tile-desc { font-size: 0.77rem; color: var(--muted); margin-top: 8px; line-height: 1.5; }
+
+  /* Toolbar inside subject */
+  .sheet-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    background: var(--card);
+    padding: 14px 18px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    margin-bottom: 16px;
+  }
+  .filters-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    margin-bottom: 18px;
+  }
+  .search-input {
+    flex: 1;
+    min-width: 220px;
+    padding: 8px 12px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    font-family: inherit;
+    font-size: 0.88rem;
+    background: #fff;
+  }
+  /* Searchable Dropdown */
+  .tag-dropdown { position: relative; min-width: 240px; }
+  .tag-dropdown-btn {
+    width: 100%;
+    padding: 8px 12px;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    font-family: inherit;
+    font-size: 0.86rem;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .tag-dropdown-menu {
+    position: absolute;
+    top: calc(100% + 4px);
+    right: 0;
+    left: 0;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    box-shadow: 0 12px 28px rgba(15,23,42,0.12);
+    z-index: 30;
+    padding: 8px;
+    display: none;
+    max-height: 270px;
+    overflow-y: auto;
+  }
+  .tag-dropdown-menu.open { display: block; }
+  .tag-search {
+    width: 100%;
+    padding: 6px 9px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 0.82rem;
+    margin-bottom: 6px;
+  }
+  .tag-opt {
+    padding: 6px 10px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.83rem;
+  }
+  .tag-opt:hover, .tag-opt.active { background: #eff6ff; color: var(--primary); font-weight: 600; }
+
+  /* Cards Grid */
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(420px, 1fr));
+    gap: 18px;
+    align-items: start;
+  }
+  @media (max-width: 520px) {
+    .cards-grid { grid-template-columns: 1fr; }
+  }
+  .note-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-top: 3px solid var(--primary);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(15,23,42,0.04);
+    display: flex;
+    flex-direction: column;
+  }
+  .card-top {
+    padding: 14px 16px 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .card-meta-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+  .card-actions { display: flex; gap: 6px; align-items: center; }
+  .icon-btn {
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    width: 30px;
+    height: 30px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 0.95rem;
+    color: #475569;
+    transition: all 0.15s;
+  }
+  .icon-btn:hover { background: #e2e8f0; }
+  .icon-btn.fav-active { color: var(--fav); background: #fff1f2; border-color: #fecdd3; }
+  .pill-tag {
+    background: #e0f2fe;
+    color: #0369a1;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 0.74rem;
+    font-weight: 700;
+  }
+  .subj-badge {
+    background: #f1f5f9;
+    color: #334155;
+    padding: 2px 8px;
+    border-radius: 6px;
+    font-size: 0.72rem;
+    font-weight: 700;
+  }
+  .card-title {
+    font-size: 1.02rem;
+    font-weight: 800;
+    color: #0f172a;
+    margin: 2px 0;
+  }
+  .formula-box {
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 12px 14px;
+    text-align: center;
+    direction: ltr;
+    font-family: 'Cambria Math', 'Times New Roman', Georgia, serif;
+    font-size: 1.08rem;
+    color: var(--formula-text);
+    font-weight: 600;
+    overflow-x: auto;
+  }
+  .units-line {
+    direction: ltr;
+    text-align: left;
+    font-family: 'Consolas', 'Courier New', monospace;
+    font-size: 0.77rem;
+    color: var(--unit-text);
+    padding: 2px 2px 0;
+  }
+  /* Expandable Details */
+  .card-details {
+    display: none;
+    padding: 12px 16px;
+    border-top: 1px solid var(--border);
+    background: #f8fafc;
+    max-height: 440px;
+    overflow-y: auto;
+  }
+  .card-details.open { display: block; }
+  .sub-panel {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 10px 12px;
+    margin-bottom: 10px;
+  }
+  .sub-panel-title {
+    font-size: 0.85rem;
+    font-weight: 800;
+    color: #1e293b;
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .key-point-text { font-size: 0.84rem; color: #334155; }
+  .param-table, .data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.8rem;
+    margin-top: 4px;
+  }
+  .param-table th, .param-table td, .data-table th, .data-table td {
+    border: 1px solid #e2e8f0;
+    padding: 6px 8px;
+    text-align: right;
+    vertical-align: top;
+  }
+  .param-table th, .data-table th {
+    background: #e2e8f0;
+    font-weight: 700;
+    color: #1e293b;
+  }
+  .sym-cell { direction: ltr; text-align: center !important; font-family: 'Cambria Math', serif; font-weight: 700; color: var(--formula-text); white-space: nowrap; }
+  .unit-cell { direction: ltr; text-align: left !important; font-family: monospace; color: var(--unit-text); }
+  .notes-list { margin: 0; padding-right: 18px; font-size: 0.82rem; color: #334155; }
+  .notes-list li { margin-bottom: 5px; }
+  /* Calculator */
+  .calc-panel {
+    background: #eef2ff;
+    border: 1px solid #c7d2fe;
+    border-radius: 9px;
+    padding: 10px 12px;
+    margin-top: 6px;
+    display: none;
+  }
+  .calc-panel.open { display: block; }
+  .calc-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+    gap: 8px;
+    margin: 8px 0;
+  }
+  .calc-field label { display: block; font-size: 0.74rem; color: #334155; font-weight: 600; margin-bottom: 2px; }
+  .calc-field input {
+    width: 100%;
+    padding: 5px 8px;
+    border: 1px solid #94a3b8;
+    border-radius: 6px;
+    direction: ltr;
+    font-family: monospace;
+    font-size: 0.85rem;
+  }
+  .calc-out {
+    background: #fff;
+    border-right: 4px solid var(--primary);
+    padding: 8px 10px;
+    border-radius: 6px;
+    font-size: 0.82rem;
+    direction: ltr;
+    text-align: left;
+    font-family: 'Consolas', monospace;
+    color: #0f172a;
+  }
+  .card-footer {
+    border-top: 1px solid var(--border);
+    padding: 8px 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #fff;
+    font-size: 0.8rem;
+  }
+  .footer-link {
+    background: none;
+    border: none;
+    color: var(--primary);
+    font-family: inherit;
+    font-size: 0.8rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .footer-calc { color: #475569; font-weight: 600; }
+
+  /* Modal */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(15,23,42,0.5);
+    z-index: 60;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal-box {
+    background: #fff;
+    border-radius: 14px;
+    width: 100%;
+    max-width: 620px;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 20px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+  }
+  .form-group { margin-bottom: 12px; }
+  .form-group label { display: block; font-size: 0.82rem; font-weight: 700; margin-bottom: 4px; }
+  .form-group input, .form-group textarea {
+    width: 100%;
+    padding: 8px 10px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 0.86rem;
+  }
+  .ltr-input { direction: ltr; text-align: left; font-family: monospace !important; }
+  .empty-state {
+    text-align: center;
+    padding: 40px 20px;
+    background: #fff;
+    border-radius: 12px;
+    border: 1px dashed #cbd5e1;
+    color: var(--muted);
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand" onclick="goHome()">
+    <span style="font-size:1.5rem">🛢️</span>
+    <div>
+      <div class="brand-title">مرجع جامع مهندسی نفت (Petroleum Engineering Compendium)</div>
+      <div class="brand-sub">۹ درس اصلی + شیت Favourite | فرمول‌ها، جداول، نمودارها، ماشین‌حساب و ویرایش کامل</div>
+    </div>
+  </div>
+  <div class="header-actions">
+    <button class="btn" onclick="goHome()">🏠 صفحه اصلی (۱۰ شیت)</button>
+    <button class="btn" onclick="exportBackup()">💾 خروجی پشتیبان</button>
+    <button class="btn" onclick="document.getElementById('importFile').click()">📂 بازیابی</button>
+    <input type="file" id="importFile" accept=".json" style="display:none" onchange="importBackup(event)">
+    <button class="btn" onclick="resetDefaults()" title="بازگردانی به نسخه اولیه">🔄 بازنشانی</button>
+  </div>
+</header>
+
+<main class="container" id="app"></main>
+
+<!-- Edit / Add Modal -->
+<div class="modal-backdrop" id="editModal">
+  <div class="modal-box">
+    <h3 id="modalTitle" style="margin-top:0">ویرایش آیتم</h3>
+    <input type="hidden" id="editId">
+    <input type="hidden" id="editSubject">
+    <div class="form-group">
+      <label>عنوان (انگلیسی / فارسی)</label>
+      <input type="text" id="fTitle">
+    </div>
+    <div class="form-group">
+      <label>تگ دسته‌بندی</label>
+      <input type="text" id="fTag">
+    </div>
+    <div class="form-group">
+      <label>فرمول یا خلاصه کلیدی (پشتیبانی از تگ‌های &lt;sub&gt; و &lt;sup&gt;)</label>
+      <input type="text" id="fFormula" class="ltr-input">
+    </div>
+    <div class="form-group">
+      <label>واحدها (Units)</label>
+      <input type="text" id="fUnits" class="ltr-input">
+    </div>
+    <div class="form-group">
+      <label>نکته کلیدی (Key Point)</label>
+      <textarea id="fKeyPoint" rows="2"></textarea>
+    </div>
+    <div class="form-group">
+      <label>توضیحات تکمیلی و نکات عملیاتی (هر خط یک نکته)</label>
+      <textarea id="fNotes" rows="5"></textarea>
+    </div>
+    <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:14px;">
+      <button class="btn" onclick="closeModal()">انصراف</button>
+      <button class="btn btn-primary" onclick="saveModal()">ثبت تغییرات</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const SUBJECTS = [{"id": "Favourite", "name": "Favourite", "fa": "موارد برگزیده", "icon": "♥", "color": "#e11d48", "desc": "آیتم‌های نشانه‌گذاری‌شده با قلب از تمام دروس"}, {"id": "Drilling", "name": "Drilling", "fa": "مهندسی حفاری", "icon": "🔩", "color": "#2563eb", "desc": "فشار هیدرواستاتیک، ECD، رئولوژی، هیدرولیک مته، کیسینگ، کنترل فوران، گل و سیمان"}, {"id": "Fluid Property", "name": "Fluid Property", "fa": "خواص سیالات مخزن", "icon": "💧", "color": "#0284c7", "desc": "رفتار فازی P-T، معادلات حالت، PVT، روابط تجربی نفت و گاز، تعادل فازی و IFT"}, {"id": "Geology", "name": "Geology", "fa": "زمین‌شناسی نفت", "icon": "🪨", "color": "#b45309", "desc": "دوران‌های زمین‌شناسی، ستون چینه‌شناسی جنوب ایران، گچساران، آسماری، بنگستان، خامی و دهرم"}, {"id": "Reservoir", "name": "Reservoir", "fa": "مهندسی مخازن", "icon": "🛢️", "color": "#059669", "desc": "قانون دارسی، معادله انتشار، رژیم‌های جریان، غیردارسی، ضریب دیتز و مکانیزم‌های تولید"}, {"id": "Rock Property", "name": "Rock Property", "fa": "خواص سنگ مخزن", "icon": "🧱", "color": "#7c3aed", "desc": "تخلخل، اشباع، تراوایی، کلینکنبرگ، کوزنی-کارمن، آرچی، فشار موئینگی، ترشوندگی و kr"}, {"id": "Two Phase", "name": "Two Phase", "fa": "جریان دوفازی در لوله", "icon": "🌊", "color": "#0891b2", "desc": "معادله انرژی، ماندگاری مایع، لغزش، رژیم‌های جریان، Beggs-Brill، روابط عمودی و افقی"}, {"id": "Production", "name": "Production", "fa": "مهندسی بهره‌برداری", "icon": "⚙️", "color": "#ea580c", "desc": "IPR (ووگل و فتکوویچ)، تحلیل گرهی (TPR)، چوک، اسکین، اسیدکاری، شکست هیدرولیکی و فرازآوری"}, {"id": "Well Testing", "name": "Well Testing", "fa": "چاه‌آزمایی", "icon": "📈", "color": "#4f46e5", "desc": "متغیرهای بدون بعد، افت و ساخت فشار (هورنر)، مشتق فشار، تایپ‌کرو، گسل‌ها و تست گاز"}, {"id": "Well Logging", "name": "Well Logging", "fa": "چاه‌نگاری (پتروفیزیک)", "icon": "📡", "color": "#0d9488", "desc": "SP، گاما، مقاومتی، صوتی، چگالی/PEF، نوترون (اثر گاز)، آرچی، کالیپر و NMR"}];
+const DEFAULT_ITEMS = [{"id": "drl-1", "subject": "Drilling", "tag": "فشار و کنترل چاه", "title": "Hydrostatic Pressure & Mud Gradient — فشار هیدرواستاتیک ستون گل و گرادیان فشار", "formula": "P<sub>h</sub> = 0.052 &times; MW &times; TVD", "units": "P<sub>h</sub>: psi &nbsp;|&nbsp; MW: ppg (lb/gal) &nbsp;|&nbsp; TVD: ft &nbsp;|&nbsp; G<sub>p</sub>: psi/ft", "keyPoint": "فشار هیدرواستاتیک تنها به وزن گل (MW) و عمق عمودی واقعی (TVD) وابسته است و به شکل چاه، قطر چاه یا عمق اندازه‌گیری‌شده (MD) بستگی ندارد.", "params": [["P<sub>h</sub>", "فشار هیدرواستاتیک ستون سیال", "psi"], ["MW", "وزن مخصوص / چگالی گل حفاری", "ppg (lb/gal)"], ["TVD", "عمق عمودی واقعی (True Vertical Depth)", "ft"], ["G<sub>p</sub>", "گرادیان فشار: G<sub>p</sub> = 0.052 &times; MW = 0.433 &times; SG", "psi/ft"]], "notes": ["ضریب تبدیل در سیستم‌های مختلف: اگر چگالی بر حسب pcf (lb/ft³) باشد: P<sub>h</sub> = (MW<sub>pcf</sub> / 144) &times; TVD", "اگر وزن مخصوص (SG) داده شود: P<sub>h</sub> = 0.433 &times; SG &times; TVD (psi)", "در سیستم متریک: P<sub>h</sub> (kPa) = 0.00981 &times; &rho; (kg/m³) &times; TVD (m)", "گرادیان فشار آب شیرین: 0.433 psi/ft (معادل 8.33 ppg یا 62.4 pcf).", "گرادیان فشار هیدرواستاتیک نرمال سازند (آب نمک ~80,000 ppm): 0.465 psi/ft (معادل 8.94 ppg).", "در چاه‌های انحرافی و افقی همواره برای محاسبه فشار از TVD استفاده کنید، اما برای محاسبه حجم گل و طول لوله از MD استفاده می‌شود."], "calc": {"title": "ماشین‌حساب فشار هیدرواستاتیک و مبدل وزن گل", "fields": [{"id": "mw", "label": "وزن گل MW (ppg)", "val": 11.5}, {"id": "tvd", "label": "عمق عمودی TVD (ft)", "val": 10000}], "fn": "const ph=v.mw*0.052*v.tvd; const gp=0.052*v.mw; const sg=v.mw/8.33; const pcf=v.mw*7.4805; return `Ph = <b>${ph.toFixed(1)} psi</b> (${(ph/14.5038).toFixed(1)} bar) | Grad = <b>${gp.toFixed(3)} psi/ft</b><br>MW = ${v.mw.toFixed(2)} ppg = ${pcf.toFixed(1)} pcf = ${sg.toFixed(3)} SG`;"}}, {"id": "drl-2", "subject": "Drilling", "tag": "فشار و کنترل چاه", "title": "ECD & Annular Pressure Loss — چگالی معادل گردشی و افت فشار حلقوی", "formula": "ECD = MW + &Delta;P<sub>ann</sub> / (0.052 &times; TVD)", "units": "ECD: ppg &nbsp;|&nbsp; &Delta;P<sub>ann</sub>: psi &nbsp;|&nbsp; TVD: ft", "keyPoint": "در حین گردش گل، فشار ته چاه برابر مجموع فشار هیدرواستاتیک و افت فشار اصطکاکی در فضای حلقوی است؛ اگر ECD از فشار شکست سازند بیشتر شود، هرزروی گل رخ می‌دهد.", "params": [["ECD", "چگالی معادل گردشی (Equivalent Circulating Density)", "ppg"], ["MW", "وزن گل استاتیک", "ppg"], ["&Delta;P<sub>ann</sub>", "افت فشار اصطکاکی در فضای حلقوی", "psi"], ["BAP", "فشار برگشتی حلقوی (Back Annular Pressure)", "psi"]], "notes": ["در صورت وجود فشار سرچاهی یا چوک (BAP): EMW = MW + BAP / (0.052 &times; TVD).", "در گل‌های با ویسکوزیته بالا یا دبی پمپاژ زیاد، &Delta;P<sub>ann</sub> افزایش یافته و ECD بالا می‌رود.", "در چاه‌های با پنجره گل باریک (Narrow Mud Window)، کنترل ECD برای جلوگیری از شکست سازند (Lost Circulation) حیاتی است."], "calc": {"title": "ماشین‌حساب ECD", "fields": [{"id": "mw", "label": "وزن گل MW (ppg)", "val": 12.0}, {"id": "dp", "label": "افت فشار حلقوی ΔP_ann (psi)", "val": 350}, {"id": "tvd", "label": "عمق عمودی TVD (ft)", "val": 10000}], "fn": "const ecd=v.mw + v.dp/(0.052*v.tvd); const bhp=0.052*ecd*v.tvd; return `ECD = <b>${ecd.toFixed(2)} ppg</b> | BHP (Circulating) = <b>${bhp.toFixed(1)} psi</b>`;"}}, {"id": "drl-3", "subject": "Drilling", "tag": "رئولوژی و خواص گل", "title": "Bingham Plastic Rheology — مدل رئولوژی بینگهام (PV, YP, Gel Strength)", "formula": "PV = &theta;<sub>600</sub> - &theta;<sub>300</sub> &nbsp;&nbsp;|&nbsp;&nbsp; YP = &theta;<sub>300</sub> - PV", "units": "PV: cP &nbsp;|&nbsp; YP: lb/100ft² &nbsp;|&nbsp; &theta;: قرائت ویسکومتر چرخشی (Fann)", "keyPoint": "ویسکوزیته پلاستیک (PV) تابع غلظت جامدات و ویسکوزیته فاز مایع است، اما نقطه واروی (YP) نشان‌دهنده نیروهای الکتروشیمیایی بین ذرات رس و قدرت حمل کنده‌هاست.", "params": [["PV (&mu;<sub>p</sub>)", "ویسکوزیته پلاستیک: &theta;<sub>600</sub> - &theta;<sub>300</sub>", "cP"], ["YP (&tau;<sub>y</sub>)", "نقطه واروی (Yield Point): 2&theta;<sub>300</sub> - &theta;<sub>600</sub>", "lb/100ft²"], ["&mu;<sub>a</sub>", "ویسکوزیته ظاهری: &theta;<sub>600</sub> / 2", "cP"], ["GS", "قدرت ژلی در ۱۰ ثانیه و ۱۰ دقیقه", "lb/100ft²"]], "notes": ["در حالت کلی ویسکومتر: &mu;<sub>p</sub> = [300 / (N<sub>2</sub> - N<sub>1</sub>)] &times; (&theta;<sub>N2</sub> - &theta;<sub>N1</sub>).", "رابطه تقریبی بر حسب وزن گل: برای گل ۹ ppg، ویسکوزیته حدود &mu; &approx; 4 &times; 9 = 36 cP؛ همچنین Marsh Funnel آب شیرین در ۷۰°F برابر 26 &plusmn; 0.5 sec/qt است (1 quart = 946.35 cc).", "برای شکستن ژل و شروع مجدد گردش گل، فشار پمپ اضافی لازم است: dP<sub>break</sub> / dL = &tau;<sub>gel</sub> / (300 &times; d<sub>p</sub>).", "افزایش PV معمولاً نشانه افزایش ذرات جامد ریز (Drilled Solids) است و با تجهیزات کنترل جامدات یا رقیق‌سازی اصلاح می‌شود."], "calc": {"title": "ماشین‌حساب PV، YP و ویسکوزیته ظاهری", "fields": [{"id": "t600", "label": "قرائت 600 RPM (θ600)", "val": 64}, {"id": "t300", "label": "قرائت 300 RPM (θ300)", "val": 40}], "fn": "const pv=v.t600-v.t300; const yp=v.t300-pv; const av=v.t600/2; return `PV = <b>${pv.toFixed(1)} cP</b> | YP = <b>${yp.toFixed(1)} lb/100ft²</b> | AV = <b>${av.toFixed(1)} cP</b>`;"}}, {"id": "drl-4", "subject": "Drilling", "tag": "هیدرولیک حفاری", "title": "Bit Hydraulics & Power Law — هیدرولیک مته و مدل قانون توان (n, K)", "formula": "V<sub>n</sub> = q / (3.117 &times; A<sub>t</sub>) &nbsp;&nbsp;|&nbsp;&nbsp; &Delta;P<sub>bit</sub> = (&rho;<sub>m</sub> &times; q²) / (12032 &times; C<sub>d</sub>² &times; A<sub>t</sub>²)", "units": "V<sub>n</sub>: ft/s &nbsp;|&nbsp; q: gpm &nbsp;|&nbsp; A<sub>t</sub>: in² &nbsp;|&nbsp; &Delta;P<sub>bit</sub>: psi &nbsp;|&nbsp; &rho;<sub>m</sub>: ppg", "keyPoint": "برای بیشینه‌سازی توان هیدرولیکی مته (HHP)، نسبت افت فشار مته به فشار پمپ باید m/(m+1) باشد (حدود ۶۵٪)، و برای بیشینه‌سازی نیروی ضربه‌ای (Impact Force) باید m/(m+2) باشد (حدود ۴۷٪).", "params": [["V<sub>n</sub>", "سرعت جت خروجی از نازل مته (محدوده بهینه 80-150 m/s)", "ft/s"], ["A<sub>t</sub>", "مساحت کل نازل‌ها: &Sigma; (&pi;/4)(d<sub>n</sub>/32)²", "in²"], ["HHP<sub>bit</sub>", "توان هیدرولیکی مته: (&Delta;P<sub>bit</sub> &times; q) / 1714", "hp"], ["n, K", "شاخص رفتار جریان n = 3.32 log(&theta;<sub>600</sub>/&theta;<sub>300</sub>) و شاخص قوام K", "بدون بعد / eq.cP"]], "notes": ["ضریب دبی نازل معمولاً C<sub>d</sub> &approx; 0.95 است. سرعت نازل به اندازه تک‌تک نازل‌ها بستگی ندارد و برای همه نازل‌های یک مته یکسان است (دبی خروجی متفاوت است).", "اثر ضربتی جت (Impact Effect) در فاصله بیش از ۶ برابر قطر دهانه سوراخ نازل افت شدید پیدا می‌کند.", "راه‌های افزایش توان هیدرولیکی سرمته: افزایش قطر داخلی لوله حفاری، کاهش ویسکوزیته و وزن سیال حفاری."], "calc": {"title": "ماشین‌حساب هیدرولیک مته (افت فشار، سرعت جت و HHP)", "fields": [{"id": "mw", "label": "وزن گل (ppg)", "val": 10.5}, {"id": "q", "label": "دبی پمپ q (gpm)", "val": 450}, {"id": "n1", "label": "تعداد نازل", "val": 3}, {"id": "d1", "label": "قطر هر نازل (1/32 in)", "val": 12}], "fn": "const at=v.n1*(Math.PI/4)*Math.pow(v.d1/32,2); const vn=v.q/(3.117*at); const dp=(v.mw*v.q*v.q)/(12032*0.95*0.95*at*at); const hhp=(dp*v.q)/1714; return `At = <b>${at.toFixed(3)} in²</b> | Vn = <b>${vn.toFixed(1)} ft/s</b><br>ΔP_bit = <b>${dp.toFixed(1)} psi</b> | HHP_bit = <b>${hhp.toFixed(1)} hp</b>`;"}}, {"id": "drl-5", "subject": "Drilling", "tag": "طراحی رشته حفاری", "title": "Buoyancy Factor & Neutral Point — ضریب شناوری و نقطه خنثی در رشته حفاری", "formula": "BF = 1 - (MW / 65.5) &nbsp;&nbsp;|&nbsp;&nbsp; WOB = L<sub>DC</sub> &times; W<sub>DC</sub> &times; BF &times; cos(&theta;)", "units": "BF: بدون بعد &nbsp;|&nbsp; MW: ppg &nbsp;|&nbsp; WOB: lb &nbsp;|&nbsp; W<sub>DC</sub>: lb/ft", "keyPoint": "تمام وزن روی مته (WOB) باید توسط لوله وزنه‌ها (Drill Collars) تامین شود تا لوله حفاری (Drill Pipe) همواره تحت کشش بماند و کمانش نکند (نقطه خنثی درون DC باشد).", "params": [["BF", "ضریب شناوری فولاد در گل (چگالی فولاد 65.5 ppg یا 490 pcf)", "بدون بعد"], ["W<sub>hook</sub>", "بار قلاب: W<sub>air</sub> &times; BF", "lb"], ["MOP", "حداکثر کشش مجاز (Max Overpull): 0.9 &times; Yield - W<sub>hook</sub>", "lb"], ["(I/C)<sub>DC</sub> / (I/C)<sub>DP</sub>", "نسبت ممان اینرسی به شعاع خارجی باید &le; 5.5 باشد", "بدون بعد"]], "notes": ["در چاه‌های انحرافی برای تامین WOB روی مته، طول DC مورد نیاز بر cos(&theta;) تقسیم و در ضریب اطمینان (معمولاً 1.15 تا 1.2) ضرب می‌شود.", "شرط عدم کمانش (Bending Failure): نسبت (I/C)<sub>DC</sub> / (I/C)<sub>DP</sub> &le; 5.5 در طراحی رشته حفاری.", "تنش کششی به تنش دورانی (Torsion) و وجود سیال در داخل و خارج رشته حفاری تنش‌های Burst و Collapse را خنثی یا تعدیل می‌کند."], "calc": {"title": "ماشین‌حساب ضریب شناوری و طول لوله وزنه (DC)", "fields": [{"id": "mw", "label": "وزن گل (ppg)", "val": 11.0}, {"id": "wob", "label": "وزن روی مته WOB (klb)", "val": 40}, {"id": "wdc", "label": "وزن واحد DC (lb/ft)", "val": 90}, {"id": "inc", "label": "زاویه انحراف چاه (deg)", "val": 0}], "fn": "const bf=1-(v.mw/65.5); const rad=v.inc*Math.PI/180; const ldc=(v.wob*1000)/(v.wdc*bf*Math.cos(rad)); return `BF = <b>${bf.toFixed(4)}</b> | طول DC مورد نیاز (با SF=1.15) = <b>${(ldc*1.15).toFixed(0)} ft</b> (خالص: ${ldc.toFixed(0)} ft)`;"}}, {"id": "drl-6", "subject": "Drilling", "tag": "طراحی لوله جداری", "title": "Casing Design (Burst, Collapse, Tension) — طراحی لوله جداری و اثر دو محوره", "formula": "P<sub>burst</sub> = 0.875 &times; (2 &times; Y<sub>p</sub> &times; t) / OD &nbsp;&nbsp;|&nbsp;&nbsp; P<sub>ce</sub> = 46.95&times;10<sup>6</sup> / [(OD/t)(OD/t - 1)²]", "units": "P: psi &nbsp;|&nbsp; Y<sub>p</sub>: psi &nbsp;|&nbsp; OD, t: in", "keyPoint": "کشش محوری (Tension) باعث افزایش جزئی مقاومت ترکیدگی (Burst) اما کاهش شدید مقاومت رمبش (Collapse) می‌شود (اثر دو محوره / Biaxial Effect).", "params": [["P<sub>burst</sub>", "مقاومت ترکیدگی API (با ضریب سایش 0.875)", "psi"], ["P<sub>ce</sub>", "مقاومت رمبش الاستیک (Elastic Collapse)", "psi"], ["Y<sub>p</sub>", "تنش تسلیم فولاد لوله جداری", "psi"], ["t", "ضخامت دیواره لوله جداری", "in"]], "notes": ["سایش لوله جداری (Casing Wear): اگر ضخامت لوله جداری بر اثر سایش به نصف برسد (مثلاً از 10mm به 5mm)، مقاومت ترکیدگی آن نیز نصف می‌شود (از 6000 به 3000 psi).", "حداکثر فشار ترکیدگی روی لوله جداری در سرچاه و حداکثر فشار رمبش در کف (Casing Shoe) رخ می‌دهد.", "فشار ترکیدگی، رمبش و کشش به ترتیب محدودکننده نوع، گرید و ضخامت لوله جداری هستند."]}, {"id": "drl-7", "subject": "Drilling", "tag": "فشار و کنترل چاه", "title": "Well Control & Kick Killing — کنترل فوران و محاسبات کشتن چاه", "formula": "KWM = MW<sub>old</sub> + SIDP / (0.052 &times; TVD) &nbsp;&nbsp;|&nbsp;&nbsp; ICP = SIDP + KRP &nbsp;&nbsp;|&nbsp;&nbsp; FCP = (KWM / MW<sub>old</sub>) &times; KRP", "units": "KWM, MW: ppg &nbsp;|&nbsp; SIDP, SICP, KRP, ICP, FCP: psi &nbsp;|&nbsp; TVD: ft", "keyPoint": "منظور از کشتن چاه آن است که فشار سرچاه (SIDP و SICP) برابر فشار اتمسفر شود و فشار هیدرواستاتیک گل جدید با فشار سازند برابر گردد.", "params": [["SIDP", "فشار لوله حفاری در حالت بسته (Shut-In Drill Pipe Pressure)", "psi"], ["SICP", "فشار جداره در حالت بسته (Shut-In Casing Pressure)", "psi"], ["KWM", "وزن گل کشنده (Kill Weight Mud)", "ppg"], ["KRP", "فشار پمپاژ با دبی پایین (Kill Rate Pressure)", "psi"], ["MAASP", "حداکثر فشار مجاز حلقوی سرچاه: (MW<sub>frac</sub> - MW) &times; 0.052 &times; TVD<sub>shoe</sub>", "psi"]], "notes": ["تشخیص نوع سیال ورودی (Kick Fluid): &rho;<sub>kick</sub> = MW<sub>old</sub> - (SICP - SIDP) / (0.052 &times; L<sub>kick</sub>).", "اگر گرادیان کیک < 15 pcf (یا < 0.1 psi/ft) باشد کیک گازی است؛ بین 15 تا 60 pcf مخلوط نفت/آب/گاز و بالای 60 pcf آب نمک است.", "اختلاف حجم گل در مخزن (Pit Gain) نشان‌دهنده حجم کیک است و ارتفاع کیک برابر V<sub>kick</sub> / Annular Capacity است."], "calc": {"title": "ماشین‌حساب کشتن چاه (KWM, ICP, FCP)", "fields": [{"id": "mw", "label": "وزن گل فعلی (ppg)", "val": 11.0}, {"id": "tvd", "label": "عمق عمودی TVD (ft)", "val": 10000}, {"id": "sidp", "label": "SIDP (psi)", "val": 450}, {"id": "krp", "label": "KRP (psi)", "val": 600}], "fn": "const kwm=v.mw + v.sidp/(0.052*v.tvd); const icp=v.sidp+v.krp; const fcp=(kwm/v.mw)*v.krp; const pf=0.052*v.mw*v.tvd+v.sidp; return `KWM = <b>${kwm.toFixed(2)} ppg</b> | فشار سازند = <b>${pf.toFixed(0)} psi</b><br>ICP = <b>${icp.toFixed(0)} psi</b> | FCP = <b>${fcp.toFixed(0)} psi</b>`;"}}, {"id": "drl-8", "subject": "Drilling", "tag": "مشکلات حفاری", "title": "Differential Sticking, Surge & Swab — گیر افتادن تفاضلی و فشار ضربه/مکش", "formula": "F<sub>stick</sub> = &mu;<sub>f</sub> &times; &Delta;P<sub>h</sub> &times; A<sub>contact</sub> &nbsp;&nbsp;|&nbsp;&nbsp; V<sub>eff</sub> = V<sub>mud</sub> + k &times; V<sub>pipe</sub>", "units": "F<sub>stick</sub>: lbf &nbsp;|&nbsp; &Delta;P<sub>h</sub>: psi &nbsp;|&nbsp; A<sub>contact</sub>: in²", "keyPoint": "گیر تفاضلی زمانی رخ می‌دهد که اختلاف فشار ستون گل و سازند (&Delta;P<sub>h</sub>) لوله را به کیک گل ضخیم در مقابل سازند تراوا می‌چسباند.", "params": [["F<sub>stick</sub>", "نیروی چسبندگی بین لوله و دیواره چاه", "lbf"], ["&mu;<sub>f</sub>", "ضریب اصطکاک بین لوله و کیک گل", "بدون بعد"], ["k", "ضریب Clinging (در حالت بسته حدود 0.45)", "بدون بعد"], ["Surge / Swab", "افزایش فشار هنگام پایین راندن لوله (Surge) و کاهش فشار هنگام بالا کشیدن (Swab)", "psi"]], "notes": ["اقدامات فوری در گیر تفاضلی: کاهش وزن گل (در حد ایمن)، زدن ضربه به پایین (Jarring down)، چرخاندن لوله و پمپ کردن Pipe-freeing Agent (مانند Pipe-lax یا سورفاکتانت روغنی).", "سرعت بالای بالا کشیدن لوله می‌تواند فشار ته چاه را به زیر فشار سازند کاهش دهد (Swabbing) و باعث ورود کیک شود."]}, {"id": "drl-9", "subject": "Drilling", "tag": "رئولوژی و خواص گل", "title": "API Filtration & Mud Cake — آزمایش فیلتراسیون API و ضخامت کیک گل", "formula": "V<sub>30</sub> = 2 &times; V<sub>7.5</sub> &nbsp;&nbsp;|&nbsp;&nbsp; V<sub>f</sub> = &radic;(2 k &Delta;P / [&mu;(f<sub>sc</sub>/f<sub>sm</sub> - 1)]) &times; A &times; &radic;t", "units": "V<sub>f</sub>: cm³ (mL) &nbsp;|&nbsp; t: min &nbsp;|&nbsp; &Delta;P: psi (استاندارد 100 psi)", "keyPoint": "حجم فیلترات متناسب با جذر زمان (&radic;t) است؛ بنابراین فیلترات ۳۰ دقیقه‌ای برابر دو برابر فیلترات ۷.۵ دقیقه‌ای است.", "params": [["V<sub>30</sub>", "حجم فیلترات در ۳۰ دقیقه تحت فشار 100 psi", "mL"], ["h<sub>mc</sub>", "ضخامت کیک گل: V<sub>f</sub> / [A &times; (f<sub>sc</sub>/f<sub>sm</sub> - 1)]", "cm / 32nd in"], ["Spurt Loss", "فیلتراسیون اولیه آنی قبل از تشکیل کیک گل (V<sub>sp</sub>)", "mL"]], "notes": ["در حضور Spurt Loss، خط راست V بر حسب &radic;t از مبدا نمی‌گذرد: V<sub>30</sub> = 2(V<sub>30</sub>' - V<sub>7.5</sub>') و V<sub>sp</sub> = 2V<sub>7.5</sub> - V<sub>30</sub>'.", "آزمایش HPHT در دما و فشار بالا (معمولاً 300°F و 500 psi دیفرانسیل) با سطح فیلتر نصف استاندارد انجام می‌شود (نتیجه در ۲ ضرب می‌شود).", "آزمایش Retort Test برای تعیین درصد حجمی آب، نفت و جامدات گل حفاری و Methylene Blue Test (MBT) برای تعیین ظرفیت تبادل کاتیونی (CEC) رس‌ها به کار می‌رود."], "calc": {"title": "ماشین‌حساب فیلتراسیون و Spurt Loss", "fields": [{"id": "v75", "label": "حجم در 7.5 دقیقه (mL)", "val": 4.2}, {"id": "v30", "label": "حجم در 30 دقیقه (mL)", "val": 7.6}], "fn": "const spurt=2*v.v75-v.v30; const api=2*(v.v30-v.v75); return `Spurt Loss = <b>${spurt.toFixed(2)} mL</b> | فیلترات تصحیح‌شده ۳۰ دقیقه = <b>${api.toFixed(2)} mL</b>`;"}}, {"id": "drl-10", "subject": "Drilling", "tag": "افزودنی‌ها و سیالات حفاری", "title": "Drilling Mud Additives & Functions — طبقه‌بندی کامل افزودنی‌های گل حفاری", "formula": "WBM = Water + Bentonite + Weighting + Viscosifier + FLC + Dispersant + Inhibitor", "units": "طبقه‌بندی غیرفرمولی و عملیاتی سیالات حفاری", "keyPoint": "انتخاب افزودنی گل باید با توجه به دما، شوری، سختی آب (Ca²⁺/Mg²⁺) و نوع سازند (شیل تورم‌پذیر، انیدریت، لایه مخزنی) انجام شود.", "table": {"headers": ["دسته افزودنی", "مواد شاخص در جزوه", "عملکرد و نکات کلیدی عملیاتی"], "rows": [["مواد سنگین‌کننده (Weighting)", "Barite (135-140 pcf, SG 4.2)، Hematite (140-165 pcf)، Ilmenite، Galena (PbS)، Siderite، CaCO₃", "باریت در HCl حل نمی‌شود (در لایه مخزنی نامناسب)؛ CaCO₃ در اسید حل می‌شود (مناسب لایه مخزنی)؛ گالنا برای فشارهای فوق‌العاده بالا مثل گچساران (تا 168 pcf) اما سمی/زیست‌محیطی؛ ایلمنایت تیز و ساینده."], ["رس‌ها و غلظت‌دهنده‌ها (Clays/Viscosifiers)", "Na-Montmorillonite (Bentonite)، Attapulgite، Sepiolite، Xanthan Gum، HEC، Guar Gum", "بنتونیت در آب شور عملکرد خود را از دست می‌دهد؛ آتاپولجایت در آب شور و جلوگیری از Barite Sag؛ سپیولایت تحمل حرارتی بسیار بالا (>300°F)."], ["کنترل هرزروی (Fluid Loss Control)", "Starch (نشاسته)، CMC، PAC، Gilsonite، Latex، Resin", "نشاسته تا 200°F و نیازمند نگهدارنده (Paraformaldehyde) در برابر باکتری؛ PAC برای مقاومت نمکی و دمایی بالاتر؛ جیلزوناید برای شیل‌های ریزشی."], ["رقیق‌کننده‌ها (Thinners/Dispersants)", "Lignite، Lignosulfonate (Chrome/Ca)، SAPP، Tannins", "کاهش YP و Gel Strength بدون افزایش ویسکوزیته؛ نسبت اختلاط لیگنیت به لیگنوسولفونات معمولاً 1:4؛ از بین بردن لخته‌شدن رس."], ["منعقدکننده‌ها و کنترل شیل", "Lime Ca(OH)₂، Gypsum CaSO₄·2H₂O، KCl، Silicate، Polyol، PHPA", "گل گچی (Lime/Gyp Mud) مناسب حفاری لایه‌های ضخیم انیدریت؛ KCl، سیلیکات و گلیکول برای جلوگیری از تورم شیل و Bit Balling."], ["ضدکف و روان‌کننده", "Octyl Alcohol، Al-Stearate، Silicones، Graphite، Surfactants، Pipe-lax", "Defoamer با کاهش کشش سطحی باعث آزادسازی گاز محبوس می‌شود؛ روان‌کننده‌ها Torque و Drag را کاهش می‌دهند."]]}, "notes": ["آلوده‌کننده‌های گل پایه آبی: یون Ca²⁺ (از سیمان یا انیدریت)، نمک و CO₂؛ درمان با افزایش pH و افزودن SAPP یا بی‌کربنات سدیم (NaHCO₃) / کربنات سدیم (Soda Ash).", "بهترین سیال برای حفاری لایه‌های گازی، سیالی است که بتواند گاز را در خود حل نکند یا کنترل کند (یا در مواردی گل پایه روغنی/فوم با طراحی ایمن)."]}, {"id": "drl-11", "subject": "Drilling", "tag": "سیمان‌کاری و تکمیل", "title": "Cementing Calculations & Additives — محاسبات و افزودنی‌های سیمان‌کاری", "formula": "t<sub>cmt</sub> = (V<sub>ann</sub> + V<sub>shoe</sub>) &times; SF / q<sub>pump</sub> &nbsp;&nbsp;|&nbsp;&nbsp; 1 Sack = 94 lb", "units": "SF &approx; 1.7 (برای عدم یکنواختی و ریزش دیواره)", "keyPoint": "در ترکیبات کلینکر سیمان پرتلند، C₃A سریع‌ترین هیدراتاسیون و حساسیت به آب را دارد (تولید حرارت زیاد) و C₃S عامل اصلی استحکام اولیه و نهایی است.", "params": [["C₃S", "عامل اصلی مقاومت مکانیکی اولیه و ۲۸ روزه سیمان", "فاز کلینکر"], ["C₂S", "تامین استحکام طولانی‌مدت و دیرگیر", "فاز کلینکر"], ["C₃A", "سریع‌ترین واکنش با آب؛ با گچ (Gypsum) کنترل می‌شود", "فاز کلینکر"], ["Bc", "غلظت/قوام دوغاب سیمان (حداکثر قابل پمپاژ ~30-70 Bc)", "Bearden units"]], "notes": ["درصد جرمی تمام افزودنی‌های سیمان نسبت به سیمان خشک (BWOC) بیان می‌شود، به جز نمک (NaCl) که درصد جرمی آن نسبت به آب (BWOW) محاسبه می‌شود.", "تسریع‌کننده‌ها (Accelerators): CaCl₂ (رایج‌ترین تا ~2-4%)، NaCl (تا 10%)، سدیم سیلیکات.", "تاخیراندازها (Retarders): لیگنوسولفونات، CMHEC، اسیدهای آلی؛ برای چاه‌های عمیق و دمای بالا.", "کاهنده‌های وزن (Extenders): بنتونیت (افزایش آب اختلاط و کاهش چگالی)، گلاس بابل، پرلیت، پوزولان.", "آزمایش قوام (Thickening Time): در شرایط آزمایشگاهی 80°F و 1 atm، و برای چاه با شبیه‌سازی دما و فشار تا رسیدن به 100 Bc (غیرقابل پمپاژ)."]}, {"id": "drl-12", "subject": "Drilling", "tag": "تجهیزات دکل", "title": "Rig Hoisting System — سیستم بالابری دکل (بار تاج دکل و راندمان)", "formula": "L<sub>crown</sub> = W &times; (N + 2) / N &nbsp;&nbsp;|&nbsp;&nbsp; E<sub>d</sub> = (K<sup>N</sup> - 1) / [N &times; K<sup>N</sup>(K - 1)]", "units": "L<sub>crown</sub>: lb &nbsp;|&nbsp; W: Hook Load (lb) &nbsp;|&nbsp; N: تعداد خطوط کابل (Lines)", "keyPoint": "بار واقعی روی دکل (Derrick Load) به دلیل اصطکاک قرقره‌ها و نیروی کشش خط سریع (Fast Line) و خط مرده (Dead Line) از بار قلاب بیشتر است.", "notes": ["بار معادل دکل (Equivalent Derrick Load): F<sub>D</sub> = W + 2F<sub>f</sub> + F<sub>d</sub> = W &times; (N + 4) / N (در حالت ایده‌آل بدون اصطکاک).", "در محاسبه بار قلاب (Hook Load)، همواره وزن شناور رشته (W<sub>air</sub> &times; BF) در نظر گرفته می‌شود."]}, {"id": "flp-1", "subject": "Fluid Property", "tag": "خواص گاز حقیقی", "title": "Real Gas Law & Gas FVF — معادله گاز حقیقی و ضریب حجمی سازند گاز (Bg, Eg)", "formula": "P &middot; V = Z &middot; n &middot; R &middot; T &nbsp;&nbsp;|&nbsp;&nbsp; B<sub>g</sub> = 0.02827 &times; (Z &middot; T) / P &nbsp;&nbsp;|&nbsp;&nbsp; E<sub>g</sub> = 35.37 &times; P / (Z &middot; T)", "units": "P: psia &nbsp;|&nbsp; T: °R (°F+460) &nbsp;|&nbsp; B<sub>g</sub>: ft³/SCF (یا &times;5.615 = 0.00504 bbl/SCF) &nbsp;|&nbsp; E<sub>g</sub>: SCF/ft³", "keyPoint": "ضریب تراکم‌پذیری Z انحراف گاز حقیقی از گاز ایده‌آل را نشان می‌دهد و از قانون حالات متناظر (نمودار Standing-Katz بر حسب P_pr و T_pr) به دست می‌آید.", "params": [["Z", "ضریب تراکم‌پذیری گاز (برای گاز ایده‌آل Z=1)", "بدون بعد"], ["B<sub>g</sub>", "ضریب حجمی سازند گاز (در فشار بالا کوچک است)", "ft³/SCF یا bbl/SCF"], ["E<sub>g</sub>", "ضریب انبساط گاز (E<sub>g</sub> = 1 / B<sub>g</sub>)", "SCF/ft³"], ["&gamma;<sub>g</sub>", "چگالی نسبی گاز: MW<sub>g</sub> / 28.97", "بدون بعد (هوا=1)"]], "notes": ["در شرایط استاندارد (60°F و 14.7 psia): حجم یک پوند-مول گاز ایده‌آل برابر 380.7 ft³ (یا 379.4 SCF) است.", "در حضور ناخالصی‌های غیرهیدروکربنی (CO₂ و H₂S)، مقادیر شبه‌بحرانی T<sub>pc</sub> و P<sub>pc</sub> باید با روش Wichert-Aziz اصلاح شوند: T'<sub>pc</sub> = T<sub>pc</sub> - &epsilon; و P'<sub>pc</sub> = (P<sub>pc</sub> &middot; T'<sub>pc</sub>) / [T<sub>pc</sub> + B(1-B)&epsilon;].", "برای گاز ترش: وجود حداقل یک مولکول H₂S در مخزن/جریان باعث تغییر رفتار فازی و نیاز به تصحیح اسیدی می‌شود."], "calc": {"title": "ماشین‌حساب ضریب حجمی گاز (Bg, Eg) و چگالی گاز", "fields": [{"id": "p", "label": "فشار P (psia)", "val": 3200}, {"id": "t", "label": "دما T (°F)", "val": 180}, {"id": "z", "label": "ضریب Z", "val": 0.88}, {"id": "gg", "label": "چگالی نسبی گاز γg", "val": 0.72}], "fn": "const tr=v.t+460; const bg=0.02827*v.z*tr/v.p; const bg_bbl=bg/5.615; const eg=1/bg; const mw=v.gg*28.97; const rhog=(v.p*mw)/(v.z*10.73*tr); return `Bg = <b>${bg.toFixed(5)} ft³/SCF</b> (${bg_bbl.toFixed(5)} bbl/SCF) | Eg = <b>${eg.toFixed(1)} SCF/ft³</b><br>ρg = <b>${rhog.toFixed(2)} lb/ft³</b> (${(rhog/62.4).toFixed(3)} g/cc)`;"}}, {"id": "flp-2", "subject": "Fluid Property", "tag": "خواص گاز حقیقی", "title": "Gas Compressibility (cg) — ضریب تراکم‌پذیری هم‌دمای گاز", "formula": "c<sub>g</sub> = (1 / P) - (1 / Z) &times; (&part;Z / &part;P)<sub>T</sub>", "units": "c<sub>g</sub>: psi⁻¹ &nbsp;|&nbsp; c<sub>pr</sub> = c<sub>g</sub> &times; P<sub>pc</sub>", "keyPoint": "در فشارهای پایین و رفتار گاز ایده‌آل (Z=1)، تراکم‌پذیری گاز دقیقاً برابر 1/P است؛ در فشارهای بالا جمله دوم به دلیل تغییرات Z اهمیت می‌یابد.", "params": [["c<sub>g</sub>", "تراکم‌پذیری هم‌دمای گاز: -(1/V)(&part;V/&part;P)<sub>T</sub>", "psi⁻¹"], ["c<sub>pr</sub>", "تراکم‌پذیری شبه‌کاهیده: 1/P<sub>pr</sub> - (1/Z)(&part;Z/&part;P<sub>pr</sub>)<sub>Tpr</sub>", "بدون بعد"]], "notes": ["شکل معادل بر حسب P/Z: c<sub>g</sub> = (Z / P) &times; [&part;(P/Z) / &part;P]<sub>T</sub>.", "در فشارهای زیر 3000 psi معمولاً c<sub>g</sub> با 1/P قابل تقریب است و سهم عمده تراکم‌پذیری کل مخزن (c<sub>t</sub>) در مخازن گازی مربوط به c<sub>g</sub> است."], "calc": {"title": "ماشین‌حساب تقریبی cg (ایده‌آل و اصلاح‌شده)", "fields": [{"id": "p", "label": "فشار P (psia)", "val": 2500}, {"id": "z", "label": "ضریب Z", "val": 0.85}, {"id": "dzdp", "label": "شیب ∂Z/∂P (psi⁻¹)", "val": -8e-05}], "fn": "const cg=(1/v.p)-(1/v.z)*v.dzdp; return `cg = <b>${(cg*1e6).toFixed(2)} &times; 10⁻⁶ psi⁻¹</b> (ایده‌آل 1/P = ${(1e6/v.p).toFixed(2)} &times; 10⁻⁶ psi⁻¹)`;"}}, {"id": "flp-3", "subject": "Fluid Property", "tag": "رفتار فازی و P-T", "title": "P-T Phase Diagram & 5 Reservoir Fluids — نمودار فازی و طبقه‌بندی ۵ سیال مخزنی", "formula": "Cricondenbar (P<sub>max</sub>) &nbsp;|&nbsp; Cricondentherm (T<sub>max</sub>) &nbsp;|&nbsp; API = 141.5 / &gamma;<sub>o</sub> - 131.5", "units": "طبقه‌بندی جامع سیالات هیدروکربنی بر اساس موقعیت T_res نسبت به T_c و T_ct", "keyPoint": "نوع سیال مخزنی با موقعیت دمای مخزن (T<sub>res</sub>) نسبت به دمای بحرانی (T<sub>c</sub>) و حداکثر دمای دوفازی (Cricondentherm) تعیین می‌شود.", "svg": "<svg viewBox='0 0 420 210' class='w-full max-w-lg mx-auto bg-white rounded-lg border border-slate-200 p-2'><defs><marker id='arr' markerWidth='6' markerHeight='6' refX='5' refY='3' orient='auto'><path d='M0,0 L6,3 L0,6 Z' fill='#475569'/></marker></defs><line x1='40' y1='180' x2='400' y2='180' stroke='#475569' stroke-width='1.5' marker-end='url(#arr)'/><line x1='40' y1='180' x2='40' y2='15' stroke='#475569' stroke-width='1.5' marker-end='url(#arr)'/><text x='390' y='196' font-size='11' fill='#334155' text-anchor='end'>Temperature (T)</text><text x='18' y='25' font-size='11' fill='#334155' transform='rotate(-90 18 25)' text-anchor='end'>Pressure (P)</text><path d='M 85,170 C 95,90 155,35 235,38 C 305,40 345,75 340,120 C 335,155 265,170 190,175' fill='rgba(37,99,235,0.08)' stroke='#2563eb' stroke-width='2.2'/><circle cx='205' cy='43' r='4.5' fill='#dc2626'/><text x='205' y='32' font-size='10' fill='#dc2626' text-anchor='middle' font-weight='bold'>Critical Point (Tc, Pc)</text><circle cx='252' cy='38' r='3.5' fill='#0f766e'/><text x='275' y='26' font-size='9' fill='#0f766e'>Cricondenbar</text><circle cx='340' cy='105' r='3.5' fill='#7c3aed'/><text x='345' y='105' font-size='9' fill='#7c3aed'>Cricondentherm</text><line x1='130' y1='55' x2='130' y2='155' stroke='#0284c7' stroke-width='1.5' stroke-dasharray='4,3'/><text x='125' y='110' font-size='9' fill='#0284c7' text-anchor='end'>Black/Vol Oil</text><line x1='248' y1='52' x2='248' y2='155' stroke='#d97706' stroke-width='1.5' stroke-dasharray='4,3'/><text x='253' y='125' font-size='9' fill='#d97706'>Retrograde Gas</text><line x1='362' y1='55' x2='362' y2='155' stroke='#059669' stroke-width='1.5' stroke-dasharray='4,3'/><text x='366' y='140' font-size='9' fill='#059669'>Wet/Dry Gas</text><text x='195' y='125' font-size='10' fill='#1e40af' font-weight='bold'>Two-Phase (L+G)</text></svg>", "table": {"headers": ["نوع سیال مخزن", "نسبت دما (T_res)", "GOR (SCF/STB)", "API", "%C₇⁺", "رنگ / ویژگی کلیدی"], "rows": [["Black Oil (نفت سیاه)", "T_res ≪ T_c", "< 2,000", "< 45 (معمولاً 15-40)", "> 20%", "تیره/سبز؛ B_o < 2 bbl/STB؛ خطوط کیفیت متراکم."], ["Volatile Oil (نفت فرار)", "T_res < T_c (نزدیک T_c)", "2,000 – 3,300", "> 40", "12.5 – 20%", "نارنجی/قهوه‌ای؛ افت فشار کم زیر P_b حجم زیادی گاز آزاد می‌کند؛ B_o > 2."], ["Retrograde Gas (گاز میعانی)", "T_c < T_res < T_ct", "3,300 – 50,000", "40 – 60", "< 12.5% (معمولاً 5-10%)", "با کاهش فشار زیر نقطه شبنم، مایع میعانی در مخزن تشکیل می‌شود (ارزش حرارتی گاز تولیدی کاهش می‌یابد)."], ["Wet Gas (گاز مرطوب)", "T_res > T_ct", "> 50,000", "40 – 60", "< 5%", "در مخزن تماماً تک‌فاز گازی می‌ماند، اما در شرایط جداکننده سطحی مایع تشکیل می‌شود."], ["Dry Gas (گاز خشک)", "T_res ≫ T_ct", "> 100,000 (یا ∞)", "—", "< 1-2%", "عمدتاً متان؛ حتی در سطح هم مایع هیدروکربنی تشکیل نمی‌شود."]]}, "notes": ["در نمودار سه جزئی (Ternary Diagram)، نقطه بحرانی در محل تلاقی خطوط Tie Line (در راس منحنی دو فازی) قرار دارد و خط بین حباب و شبنم را مشخص می‌کند.", "بازترکیب (Recombination): با ترکیب مجدد گاز و مایع جداکننده به نسبت R_p می‌توان به ترکیب سیال اولیه مخزن دست یافت."]}, {"id": "flp-4", "subject": "Fluid Property", "tag": "معادلات حالت (EOS)", "title": "Equations of State (VdW, SRK, PR) — معادلات حالت مکعبی و قانون حالات متناظر", "formula": "(P + a / V<sub>m</sub>²)(V<sub>m</sub> - b) = R &middot; T &nbsp;&nbsp;|&nbsp;&nbsp; SRK: P = RT/(V<sub>m</sub>-b) - a&alpha;/[V<sub>m</sub>(V<sub>m</sub>+b)]", "units": "VdW Z<sub>c</sub> = 3/8 = 0.375 &nbsp;|&nbsp; (&part;P/&part;V<sub>m</sub>)<sub>Tc</sub> = (&part;²P/&part;V<sub>m</sub>²)<sub>Tc</sub> = 0", "keyPoint": "در معادله حالت واندروالس ثابت‌های a و b ثابت و مستقل از دما هستند، اما در معادلات مدرن‌تر SRK و Peng-Robinson ضریب جاذبه (a&alpha;) تابع دما و ضریب بی‌مرکزی (&omega;) است.", "params": [["a", "پارامتر جاذبه بین مولکولی (در VdW ثابت)", "psi·(ft³/lbmol)²"], ["b", "حجم اشغال‌شده توسط مولکول‌ها (Co-volume)", "ft³/lbmol"], ["&omega;", "ضریب بی‌مرکزی پیتزر (Acentric Factor): -log(P<sub>vr</sub>)<sub>Tr=0.7</sub> - 1", "بدون بعد"], ["&delta;<sub>ij</sub>", "ضریب برهم‌کنش دوتایی (Binary Interaction Parameter)", "بدون بعد"]], "notes": ["معادله Peng-Robinson: P = RT/(V<sub>m</sub>-b) - a&alpha;/[V<sub>m</sub>(V<sub>m</sub>+b) + b(V<sub>m</sub>-b)]؛ دقت بالاتری در محاسبه چگالی مایع و سیستم‌های گازی دارد.", "معادله Beattie-Bridgeman تا فشارهای بالا دقت مناسبی دارد و معادله Rackett برای تخمین چگالی مایع اشباع به کار می‌رود.", "در معادله آنتوان (Antoine) برای فشار بخار مواد خالص: log P<sub>v</sub> = A - B / (T + C) و معادله کلازیوس-کلاپیرون: dP<sub>v</sub>/dT = L<sub>v</sub> / [T(V<sub>g</sub> - V<sub>l</sub>)]."]}, {"id": "flp-5", "subject": "Fluid Property", "tag": "آزمایش‌های PVT", "title": "PVT Lab Tests (CCE, DL, Sep, CVD) — آزمایش‌های آزمایشگاهی PVT و تابع Y", "formula": "Y = (P<sub>sat</sub> - P) / [P &times; (V<sub>rel</sub> - 1)] = a + b &middot; P &nbsp;&nbsp;|&nbsp;&nbsp; B<sub>o</sub> = B<sub>oD</sub> &times; (B<sub>obS</sub> / B<sub>obD</sub>)", "units": "V<sub>rel</sub> = V<sub>t</sub> / V<sub>sat</sub> &nbsp;|&nbsp; P &le; P<sub>b</sub>", "keyPoint": "برای مدل‌سازی دقیق مخزن نفت سیاه (موازنه مواد)، داده‌های Differential Liberation (DL) با داده‌های Separator Test (Sep) ترکیب و تصحیح می‌شوند (روش DL+Sep).", "table": {"headers": ["آزمایش PVT", "نوع سیال مناسب", "روند آزمایش و خروجی‌ها"], "rows": [["CCE (Constant Composition Expansion)", "نفت و گاز میعانی", "جرم کل ثابت؛ تعیین P_b (یا P_d فوقانی در گاز)، V_rel، تراکم‌پذیری نفت تک‌فاز (c_o) و تابع Y برای هموارسازی داده‌ها."], ["DL (Differential Liberation)", "نفت سیاه", "گاز آزادشده در هر مرحله خارج می‌شود؛ اندازه‌گیری B_oD، R_sD، چگالی نفت و Z گاز خروجی."], ["Separator Test", "نفت سیاه و فرار", "شبیه‌سازی تفکیک‌گرهای سطحی؛ تعیین B_obS، R_sbS، API بهینه و فشار/دمای بهینه جداکننده."], ["CVD (Constant Volume Depletion)", "گاز میعانی و نفت فرار", "حجم سلول ثابت نگه داشته شده و گاز اضافی تخلیه می‌شود؛ تعیین حجم مایع میعانی (Liquid Dropout) و Z_2phase."]]}, "notes": ["در آزمایش DL، برای تست فشار بالا نیازی به تصحیح نیست و اگر C<sub>o</sub> = (-1/V<sub>rel</sub>)(&part;V<sub>rel</sub>/&part;P) داشته باشیم می‌توانیم تراکم‌پذیری را محاسبه کنیم.", "فرمول تصحیح R<sub>s</sub>: برای P < P<sub>b</sub> داریم R<sub>s</sub> = R<sub>sbS</sub> - (R<sub>sbD</sub> - R<sub>sD</sub>) &times; (B<sub>obS</sub> / B<sub>obD</sub>)."]}, {"id": "flp-6", "subject": "Fluid Property", "tag": "خواص نفت و روابط تجربی", "title": "Oil FVF (Bo, Bt), Solution GOR (Rs) & Correlations — ضریب حجمی نفت و نسبت گاز محلول", "formula": "B<sub>t</sub> = B<sub>o</sub> + (R<sub>sb</sub> - R<sub>s</sub>) &times; B<sub>g</sub> &nbsp;&nbsp;|&nbsp;&nbsp; B<sub>o</sub>(P&gt;P<sub>b</sub>) = B<sub>ob</sub> &times; [1 - c<sub>o</sub>(P - P<sub>b</sub>)]", "units": "B<sub>o</sub>, B<sub>t</sub>: bbl/STB &nbsp;|&nbsp; R<sub>s</sub>: SCF/STB &nbsp;|&nbsp; B<sub>g</sub>: bbl/SCF", "keyPoint": "بالاتر از فشار حباب (P > P<sub>b</sub>)، با کاهش فشار، نفت منبسط شده و B<sub>o</sub> افزایش می‌یابد؛ پایین‌تر از P<sub>b</sub> با خروج گاز محلول، B<sub>o</sub> کاهش می‌یابد اما B<sub>t</sub> (دو فازی) افزایش می‌یابد.", "params": [["B<sub>o</sub>", "ضریب حجمی سازند نفت (V<sub>res</sub> / V<sub>STO</sub>)", "bbl/STB"], ["B<sub>t</sub>", "ضریب حجمی کل (دوفازی) — در P &ge; P<sub>b</sub> برابر B<sub>o</sub> است", "bbl/STB"], ["R<sub>s</sub>", "نسبت گاز محلول در نفت (در P &ge; P<sub>b</sub> ثابت و برابر R<sub>sb</sub>)", "SCF/STB"], ["c<sub>o</sub>", "تراکم‌پذیری نفت؛ در P < P<sub>b</sub> به صورت دوفازی تعریف می‌شود", "psi⁻¹"]], "notes": ["روابط تجربی P<sub>b</sub> و R<sub>s</sub>: Standing (کالیفرنیا، دقت خوب برای نفت متوسط)، Vasquez-Beggs (تصحیح &gamma;<sub>g</sub> به فشار مرجع 100 psig)، Glaso، Marhoun (نفت خاورمیانه).", "چگالی نفت در فشار حباب: &rho;<sub>ob</sub> = (62.4 &gamma;<sub>o</sub> + 0.0136 R<sub>sb</sub> &gamma;<sub>g</sub>) / B<sub>ob</sub>."], "calc": {"title": "ماشین‌حساب ضریب حجمی کل (Bt) و چگالی نفت مخزن", "fields": [{"id": "bo", "label": "Bo (bbl/STB)", "val": 1.32}, {"id": "rsb", "label": "Rsb (SCF/STB)", "val": 750}, {"id": "rs", "label": "Rs فعلی (SCF/STB)", "val": 520}, {"id": "bg", "label": "Bg (bbl/SCF)", "val": 0.00095}], "fn": "const bt=v.bo + (v.rsb-v.rs)*v.bg; return `Bt = <b>${bt.toFixed(4)} bbl/STB</b> (افزایش حجم گاز آزاد = ${((v.rsb-v.rs)*v.bg).toFixed(4)} bbl/STB)`;"}}, {"id": "flp-7", "subject": "Fluid Property", "tag": "خواص نفت و روابط تجربی", "title": "Oil & Gas Viscosity & Joule-Thomson — ویسکوزیته نفت و گاز و اثر ژول-تامسون", "formula": "&mu;<sub>od</sub> = 10<sup>X</sup> - 1 &nbsp;&nbsp;|&nbsp;&nbsp; &mu;<sub>ob</sub> = A &middot; &mu;<sub>od</sub><sup>B</sup> &nbsp;&nbsp;|&nbsp;&nbsp; &mu;<sub>o</sub> = &mu;<sub>ob</sub>(P/P<sub>b</sub>)<sup>m</sup>", "units": "&mu;: cP (1 Poise = 100 cP = 0.1 Pa·s) &nbsp;|&nbsp; &nu; (کینماتیک) = &mu; / &rho; (cSt = cP / g/cc)", "keyPoint": "با افزایش فشار زیر P<sub>b</sub> (افزایش گاز محلول)، ویسکوزیته نفت کاهش می‌یابد؛ اما بالای P<sub>b</sub> با افزایش فشار، تراکم مولکولی بالا رفته و ویسکوزیته نفت افزایش می‌یابد.", "notes": ["روابط ویسکوزیته نفت: Beggs-Robinson (رایج‌ترین برای Dead & Saturated Oil) و Vasquez-Beggs (برای Undersaturated Oil).", "روابط ویسکوزیته گاز: Carr-Kobayashi-Burrows (شامل تصحیح H₂S, CO₂, N₂) و Lee-Gonzalez-Eakin.", "در فشار پایین، افزایش دما باعث افزایش ویسکوزیته گاز می‌شود (برخلاف مایعات)، اما در فشارهای بسیار بالا رفتار گاز شبیه مایع می‌شود.", "ضریب ژول-تامسون (&mu;<sub>JT</sub>): تغییر دما در اثر انبساط هم‌انتالپی (&Delta;T = [(T(&part;V/&part;T)<sub>P</sub> - V)/C<sub>P</sub>]&Delta;P)؛ در چاه‌های گاز پرفشار و چوک باعث افت شدید دما و تشکیل هیدرات می‌شود."]}, {"id": "flp-8", "subject": "Fluid Property", "tag": "تعادل فازی و IFT", "title": "VLE, Flash Calculations & IFT (Parachor) — تعادل مایع-گاز، محاسبات فلش و کشش سطحی", "formula": "&Sigma; z<sub>i</sub>(K<sub>i</sub> - 1) / [1 + n<sub>v</sub>(K<sub>i</sub> - 1)] = 0 &nbsp;&nbsp;|&nbsp;&nbsp; &sigma;<sup>1/4</sup> = &Sigma; P<sub>ch,i</sub>(x<sub>i</sub>&rho;<sub>L</sub>/M<sub>L</sub> - y<sub>i</sub>&rho;<sub>g</sub>/M<sub>g</sub>)", "units": "K<sub>i</sub> = y<sub>i</sub> / x<sub>i</sub> &nbsp;|&nbsp; &sigma;: dyne/cm &nbsp;|&nbsp; P<sub>ch,i</sub> = 2.3 MW<sub>i</sub> + 69.9 (Fanchi)", "keyPoint": "معادله راشفورد-رایس (Rachford-Rice) معیار استاندارد حل عددی محاسبات فلش دوفازی برای یافتن کسر مولی بخار (n<sub>v</sub>) است.", "notes": ["ترتیب دقت روش‌های محاسبه K-value: ۱) آزمایشگاه ۲) معادله حالت (EOS) ۳) فشار همگرایی (P<sub>k</sub> = 60 MW<sub>C7+</sub> - 4200) ۴) روابط تجربی ۵) قانون رائولت-دالتون (فقط فشار پایین).", "در نقطه حباب: &Sigma; z<sub>i</sub> K<sub>i</sub> = 1 و در نقطه شبنم: &Sigma; z<sub>i</sub> / K<sub>i</sub> = 1.", "روش‌های آزمایشگاهی اندازه‌گیری کشش سطحی/بین‌سطحی (IFT): ۱) Capillary Rise ۲) Drop Weight ۳) Pendant Drop ۴) Du Nouy Ring ۵) Spinning Drop (برای IFT بسیار پایین).", "پاراکور (Parachor) مستقل از دماست و برای تخمین کشش سطحی هیدروکربن‌ها در فشارهای مختلف به کار می‌رود."]}, {"id": "flp-9", "subject": "Fluid Property", "tag": "خواص آب سازند", "title": "Formation Water Properties — خواص آب سازند (Bw, Rsw, cw, Water Content)", "formula": "c<sub>w</sub> = -(1/B<sub>w</sub>)(&part;B<sub>w</sub>/&part;P) + (B<sub>g</sub>/B<sub>w</sub>)(&part;R<sub>sw</sub>/&part;P) &nbsp;&nbsp;|&nbsp;&nbsp; c<sub>w</sub> = c<sub>wf</sub>(1 + 0.0089 R<sub>sw</sub>)", "units": "B<sub>w</sub>: bbl/STB &nbsp;|&nbsp; R<sub>sw</sub>: SCF/STB &nbsp;|&nbsp; c<sub>w</sub>: psi⁻¹", "keyPoint": "در فشار و دمای مخزن، گاز طبیعی در آب شور سازند نیز حل می‌شود (R<sub>sw</sub>) و تراکم‌پذیری آب را افزایش می‌دهد؛ همچنین گاز اشباع از بخار آب دارای محتوای آب (lb/MMSCF) است.", "notes": ["قانون رائولت برای فشار بخار آب در گاز: P<sub>vw</sub> = y<sub>w</sub> &middot; P و محتوای آب گاز = 47,400 &times; y<sub>H2O</sub> (lb<sub>m</sub>/MMSCF).", "افزایش شوری آب سازند باعث کاهش حلالیت گاز در آب (R<sub>sw</sub>) می‌شود."]}, {"id": "geo-1", "subject": "Geology", "tag": "دوران‌های زمین‌شناسی", "title": "Geological Time Scale & Petroleum Significance — جدول دوران‌های زمین‌شناسی و اهمیت نفتی", "formula": "Precambrian &rarr; Paleozoic &rarr; Mesozoic &rarr; Cenozoic", "units": "جدول جامع دوران‌ها، دوره‌ها، کوه‌زایی‌ها و نقش هیدروکربنی در ایران و جهان", "keyPoint": "رسوبات دوران سوم (ترشیاری / سنوزوئیک) بیش از ۵۸٪ نفت دنیا و بخش اعظم نفت ایران (آسماری) را تامین می‌کنند؛ و در دوران دوم (مزوزوئیک)، دوره ژوراسیک-کرتاسه مهم‌ترین سنگ منشأها (کژدمی، گدوان، سرگلو) و مخازن بنگستان/خامی را ساخته است.", "table": {"headers": ["دوران (Era)", "دوره / زیر‌دوره (Period)", "زمان (میلیون سال)", "وقایع، کوه‌زایی و اهمیت نفتی (ایران و جهان)"], "rows": [["سنوزوئیک (حیات جدید)", "کواترنری (هولوسن و پلیستوسن)", "2.5 – 0", "کوتاه‌ترین دوره؛ ظهور انسان؛ ۴ عصر یخبندان؛ خشک‌شدن دریاچه‌های مرکزی ایران و تشکیل کویرها؛ فاقد نفت؛ آخرین فعالیت آتشفشانی دماوند، سهند، سبلان."], ["سنوزوئیک (ترشیاری)", "نئوژن (پلیوسن، میوسن)", "23 – 2.5", "کوه‌زایی آلپ (در ایران: البرز، زاگرس، قفقاز، هیمالیا)؛ تشکیل رسوبات آهکی آسماری (بخش اعظم نفت ایران) و پوش‌سنگ گچساران؛ گسترش گل‌فشان‌ها."], ["سنوزوئیک (ترشیاری)", "پالئوژن (الیگوسن، ائوسن، پالئوسن)", "65 – 23", "گسترش پستانداران، تک‌سلولی‌ها (فرامینیفرها) و نرم‌تنان؛ تشکیل آسماری زیرین و سازند جهرم/پابده."], ["مزوزوئیک (خزندگان)", "کرتاسه (Cretaceous)", "145 – 65", "به معنی گل سفید (Chalk)؛ انقراض دایناسورها و آمونیت‌ها؛ تشکیل گروه بنگستان (سروک، ایلام) و کژدمی (مهم‌ترین سنگ منشأ خوزستان) و داریان."], ["مزوزوئیک (خزندگان)", "ژوراسیک (Jurassic)", "200 – 145", "نخستین پرندگان؛ بیشترین بالاآمدگی آب دریا؛ تشکیل بخش عمده سنگ منشأهای دنیا (~۸۵٪ ذخایر هیدروکربنی و زغال طبس/ایران)؛ سازند سورمه و انیدریت هیث."], ["مزوزوئیک (خزندگان)", "تریاس (Triassic)", "250 – 200", "سه بخش متمایز در آلمان؛ تشکیل دشتک و سازند کنگان (مخزن گاز پارس جنوبی)."], ["پالئوزوئیک (اول)", "پرمین، کربونیفر، دونین، سیلورین، اردویسین، کامبرین", "540 – 250", "تشکیل ابرقاره پانگه‌آ؛ کوه‌زایی آپالاشین، هرسی‌نین (طبس) و کالدونین؛ عصر ماهیان (دونین) و زغال‌ها (کربونیفر)؛ مخزن دالان و فراغان (پرمین) و سنگ منشأ سرچاهان (سیلورین)."], ["پرکامبرین", "آرکئوزوئیک و آلگونکین", "4600 – 540", "پوسته اولیه و سنگ‌های دگرگونی؛ در ایران: کاه‌شبه، سیرجان، ارومیه، کوه طبس؛ تقریباً فاقد فسیل."]]}, "notes": ["رسوبات دوران اول (پالئوزوئیک) به ویژه سیلورین و دونین حدود ۱۵٪ نفت دنیا را تامین می‌کنند (و در ایران سنگ منشأ سرچاهان مربوط به سیلورین است)."]}, {"id": "geo-2", "subject": "Geology", "tag": "چینه‌شناسی جنوب ایران", "title": "Stratigraphic Column of Southern Iran — ستون چینه‌شناسی و سازندهای نفتی جنوب ایران (زاگرس)", "formula": "Bakhtiari &rarr; Aghajari &rarr; Mishan &rarr; Gachsaran &rarr; Asmari &rarr; Pabdeh/Gurpi &rarr; Bangestan &rarr; Khami &rarr; Dehram", "units": "ترتیب لایه‌ها از سطح به عمق به همراه نوع سنگ، نقش مخزنی و ملاحظات حفاری", "keyPoint": "در مناطق نفت‌خیز جنوب ایران، گچساران پوش‌سنگ اصلی مخزن آسماری است و ۷ بخش شاخص آن برای تعیین مرزهای فشار و راندن کیسینگ استفاده می‌شوند.", "svg": "<svg viewBox='0 0 430 330' class='w-full max-w-lg mx-auto bg-white rounded-lg border border-slate-200 p-2 font-sans'><text x='215' y='18' font-size='12' font-weight='bold' text-anchor='middle' fill='#0f172a'>ستون چینه‌شناسی مناطق نفت‌خیز جنوب ایران (از بالا به پایین)</text><rect x='25' y='30' width='175' height='24' fill='#fde68a' stroke='#92400e'/><text x='112' y='46' font-size='10' text-anchor='middle' fill='#78350f'>بختیاری (Conglomerate) - S.CSG</text><rect x='25' y='54' width='175' height='26' fill='#fed7aa' stroke='#9a3412'/><text x='112' y='71' font-size='10' text-anchor='middle' fill='#7c2d12'>آغاجاری (Marl + Sandstone) - 0.43 psi/ft</text><rect x='25' y='80' width='175' height='26' fill='#cbd5e1' stroke='#475569'/><text x='112' y='97' font-size='10' text-anchor='middle' fill='#1e293b'>میشان (Grey Marl + Guri Lst) - 0.46 psi/ft</text><rect x='25' y='106' width='175' height='36' fill='#fecaca' stroke='#b91c1c' stroke-width='1.5'/><text x='112' y='121' font-size='10' font-weight='bold' text-anchor='middle' fill='#991b1b'>گچساران (Salt + Anhydrite + Marl)</text><text x='112' y='135' font-size='9' text-anchor='middle' fill='#b91c1c'>Cap Rock (HP 168 pcf) - CSG.2</text><rect x='25' y='142' width='175' height='34' fill='#bbf7d0' stroke='#15803d' stroke-width='1.8'/><text x='112' y='157' font-size='10.5' font-weight='bold' text-anchor='middle' fill='#14532d'>آسماری (Lst / Dol / Ahvaz Sst)</text><text x='112' y='170' font-size='9' text-anchor='middle' fill='#166534'>★ مخزن اصلی نفت (0.49 psi/ft) - CSG.3</text><rect x='25' y='176' width='175' height='28' fill='#e2e8f0' stroke='#475569'/><text x='112' y='194' font-size='10' text-anchor='middle' fill='#334155'>پابده / گورپی (Marl &amp; Shale - Source/Cap)</text><rect x='25' y='204' width='175' height='38' fill='#bfdbfe' stroke='#1d4ed8' stroke-width='1.5'/><text x='112' y='220' font-size='10' font-weight='bold' text-anchor='middle' fill='#1e3a8a'>گروه بنگستان (ایلام، سورگاه، سروک)</text><text x='112' y='234' font-size='9' text-anchor='middle' fill='#1d4ed8'>★ مخزن کربناته عمیق + سنگ منشأ کژدمی</text><rect x='25' y='242' width='175' height='38' fill='#ddd6fe' stroke='#6d28d9'/><text x='112' y='258' font-size='10' font-weight='bold' text-anchor='middle' fill='#4c1d95'>گروه خامی (داریان، گدوان، فهلیان، هیث، سورمه)</text><text x='112' y='272' font-size='9' text-anchor='middle' fill='#5b21b6'>مخازن گاز/نفت + پوش‌سنگ انیدریت هیث</text><rect x='25' y='280' width='175' height='36' fill='#fef08a' stroke='#a16207' stroke-width='1.5'/><text x='112' y='296' font-size='10' font-weight='bold' text-anchor='middle' fill='#713f12'>گروه دهرم (دشتک، کنگان، دالان، فراغان)</text><text x='112' y='309' font-size='9' text-anchor='middle' fill='#854d0e'>★ مخزن گاز پارس جنوبی (پرمو-تریاس)</text><text x='218' y='46' font-size='9.5' fill='#475569'>• پلیوسن پسین | کنگلومرا (اغلب شسته‌شده)</text><text x='218' y='71' font-size='9.5' fill='#475569'>• میوسن پسین-پلیوسن | مارن قرمز و ماسه‌سنگ</text><text x='218' y='97' font-size='9.5' fill='#475569'>• میوسن میانی | مشکل حفاری به علت چسبندگی مارن</text><text x='218' y='125' font-size='9.5' fill='#991b1b'>• میوسن زیرین | ۷ بخش؛ لایه ۷ آهکی شاخص</text><text x='218' y='160' font-size='9.5' fill='#14532d'>• الیگوسن-میوسن | چاه‌های متعارف 2-3.5 km</text><text x='218' y='194' font-size='9.5' fill='#475569'>• کرتاسه فوقانی-ائوسن | مارن گلوبیژرینا</text><text x='218' y='224' font-size='9.5' fill='#1e3a8a'>• کرتاسه | چاه‌های عمیق 3.5-5 km</text><text x='218' y='262' font-size='9.5' fill='#5b21b6'>• ژوراسیک-کرتاسه زیرین | خلیج فارس و فارس</text><text x='218' y='300' font-size='9.5' fill='#854d0e'>• پرمین-تریاس | پوش‌سنگ دشتک + منشأ سرچاهان</text></svg>", "table": {"headers": ["سازند / گروه", "سن زمین‌شناسی", "سنگ‌شناسی غالب", "نقش در سیستم نفتی و میادین شاخص"], "rows": [["بختیاری", "پلیوسن پسین", "کنگلومرا بالای سطح دگرشیبی", "لایه سطحی شروع حفاری (S.CSG)؛ در بسیاری مناطق فرسایش یافته."], ["آغاجاری", "میوسن پسین – پلیوسن", "مارن قرمز و قهوه‌ای + ماسه‌سنگ (بخش لهبری)", "مخزن گازی کم‌فشار در مارون و کوپال؛ گرادیان 0.43 psi/ft."], ["میشان", "میوسن میانی", "مارن خاکستری + آهک گوری در قاعده", "مشکل حفاری به علت چسبندگی مارن خاکستری؛ گرادیان 0.46 psi/ft."], ["گچساران", "میوسن زیرین", "انیدریت، نمک، مارن خاکستری و آهک (۷ بخش)", "پوش‌سنگ عالی مخزن آسماری (شکل‌پذیری خوب + تراوایی کم)؛ دارای لایه‌های پرفشار (HP) تا 168 pcf."], ["آسماری (و رازک)", "الیگوسن – میوسن زیرین", "آهک، دولومیت + ماسه‌سنگ اهواز در جنوب‌غربی", "اصلی‌ترین مخزن نفت ایران (شکاف‌دار + ماسه اهواز)؛ گرادیان 0.49 psi/ft؛ مته PDC."], ["پابده و گورپی", "کرتاسه فوقانی – ائوسن", "مارن خاکستری (گلوبیژرینا) + شیل + آهک امام‌حسن", "سنگ منشأ و پوش‌سنگ؛ در لرستان آهک ایلام/امام‌حسن تولید نفت دارد."], ["گروه بنگستان (ایلام، سورگاه، سروک، کژدمی)", "کرتاسه (آلبین تا سانتونین)", "آهک، دولومیت و شیل قیری کژدمی", "سروک مخزن بزرگ (اهواز، آزادگان، آب‌تیمور، منصوری، دارخوین)؛ کژدمی مهم‌ترین سنگ منشأ خوزستان."], ["گروه خامی (داریان، گدوان، فهلیان، هیث، سورمه)", "ژوراسیک – کرتاسه زیرین", "آهک، دولومیت، شیل و انیدریت هیث", "مخازن خلیج فارس و فارس (دارود، فروزان، کوه مند، سرخون)؛ هیث پوش‌سنگ مخازن گازی سورمه."], ["گروه دهرم (دشتک، کنگان، دالان، فراغان)", "پرمین – تریاس", "دولومیت، آهک و تبخیری (پوش‌سنگ دشتک)", "مخزن عظیم گازی پارس جنوبی و کنگان/نار؛ سنگ منشأ اصلی آن شیل‌های سیلورین (سرچاهان) است."]]}, "notes": ["سنگ‌های تبخیری (نمک و انیدریت گچساران و هیث) به دلیل رفتار پلاستیک و تراوایی نزدیک به صفر، بهترین پوش‌سنگ (Cap Rock) را تشکیل می‌دهند.", "در میادین اهواز، منصوری و آب‌تیمور، بخش ماسه‌سنگی اهواز درون آسماری باعث افزایش شدید کیفیت مخزن و ضریب بازیافت می‌شود."]}, {"id": "geo-3", "subject": "Geology", "tag": "چینه‌شناسی جنوب ایران", "title": "Gachsaran 7 Members & Drilling Hazards — ۷ بخش سازند گچساران و مسائل حفاری", "formula": "Member 7 (Cap Rock Index) &rarr; Members 6, 5, 4 (High Pressure Salt/Marl) &rarr; CSG.2", "units": "گرادیان فشار تا ~0.8–1.1 psi/ft در بخش‌های نمکی پرفشار", "keyPoint": "بخش ۷ گچساران (آهک و مارن) مهم‌ترین لایه شاخص برای تشخیص مرز آسماری و راندن لوله جداری (CSG.2) است تا از ورود فشار بالای بخش‌های ۴ تا ۶ به آسماری کم‌فشارتر جلوگیری شود.", "notes": ["بخش‌های ۴، ۵ و ۶ عمدتاً از مارن خاکستری و نمک تشکیل شده‌اند و دارای فشار غیرعادی بالا (HP) و حرکت پلاستیک نمک (Salt Flow / Stuck Pipe) هستند.", "بخش ۱ (Cap Rock بلافاصله بالای آسماری) دارای انیدریت و آهک متراکم است که مرز ورود به مخزن آسماری را مشخص می‌کند."]}, {"id": "geo-4", "subject": "Geology", "tag": "سیستم نفتی", "title": "Petroleum System Elements & Trap Types — اجزای سیستم نفتی و انواع تله‌های نفتی", "formula": "Source Rock + Migration + Reservoir Rock + Cap Rock + Trap + Timing", "units": "مفاهیم کلیدی زمین‌شناسی نفت (غیرفرمولی)", "keyPoint": "برای تشکیل یک مخزن هیدروکربنی اقتصادی، وجود هم‌زمان سنگ منشأ بالغ (Source)، سنگ مخزن متخلخل و تراوا (Reservoir)، پوش‌سنگ ناتراوا (Cap Rock) و تله (Trap) قبل از زمان مهاجرت الزامی است.", "svg": "<svg viewBox='0 0 420 140' class='w-full max-w-lg mx-auto bg-white rounded-lg border border-slate-200 p-2'><text x='105' y='16' font-size='10.5' font-weight='bold' text-anchor='middle' fill='#0f172a'>تله تاقدیسی (Anticlinal Trap)</text><path d='M 20,95 Q 105,25 190,95' fill='none' stroke='#64748b' stroke-width='6'/><path d='M 55,70 Q 105,36 155,70 L 155,72 L 55,72 Z' fill='#fca5a5'/><path d='M 38,85 Q 105,55 172,85 L 155,70 L 55,70 Z' fill='#4ade80'/><path d='M 20,105 L 190,105 L 172,85 L 38,85 Z' fill='#93c5fd'/><text x='105' y='63' font-size='8.5' text-anchor='middle' fill='#7f1d1d'>Gas</text><text x='105' y='79' font-size='8.5' text-anchor='middle' fill='#14532d'>Oil</text><text x='105' y='98' font-size='8.5' text-anchor='middle' fill='#1e3a8a'>Water</text><text x='315' y='16' font-size='10.5' font-weight='bold' text-anchor='middle' fill='#0f172a'>تله گسلی (Fault Trap)</text><line x1='315' y1='25' x2='290' y2='120' stroke='#dc2626' stroke-width='2.5'/><polygon points='230,90 300,55 294,75 230,108' fill='#4ade80' opacity='0.85'/><polygon points='230,108 294,75 290,95 230,122' fill='#93c5fd' opacity='0.85'/><rect x='297' y='45' width='95' height='75' fill='#cbd5e1' opacity='0.6'/><text x='345' y='85' font-size='9' text-anchor='middle' fill='#334155'>Impermeable Seal</text><text x='268' y='80' font-size='8.5' text-anchor='middle' fill='#14532d'>Oil</text></svg>", "notes": ["انواع تله‌ها: ۱) تله‌های ساختمانی (تاقدیس، گسل، گنبد نمکی — غالب در زاگرس) ۲) تله‌های چینه‌شناسی (Unconformity، تغییر رخساره، ریف، لنز ماسه‌ای) ۳) تله‌های ترکیبی.", "در زاگرس و جنوب ایران، تله‌های تاقدیسی بزرگ با محور شمال‌غربی-جنوب‌شرقی (روند زاگرس) غالب هستند."]}, {"id": "geo-5", "subject": "Geology", "tag": "چینه‌شناسی جنوب ایران", "title": "Casing & Bit Program by Formation — برنامه مته و لوله جداری در سازندهای جنوب ایران", "formula": "Bakhtiari (S.CSG) &rarr; Gachsaran (CSG.2) &rarr; Asmari (PDC Bit / CSG.3) &rarr; Bangestan/Khami (Deep)", "units": "خلاصه عملیاتی ارتباط زمین‌شناسی و حفاری در جنوب ایران", "keyPoint": "در حفاری چاه‌های عادی (2 تا 3.5 km) هدف مخزن آسماری است؛ در چاه‌های عمیق (3.5 تا 5 km) هدف گروه بنگستان و در چاه‌های فوق‌عمیق (>5 km) هدف گروه خامی و دهرم است.", "notes": ["در سازندهای سخت یا ساینده، استفاده از مته‌های Diamond یا PDC (در آسماری و بخش‌های کربناته) سرعت نفوذ را بهینه می‌کند.", "چاه محرمانه (Tight Hole): چاه اکتشافی یا توصیفی که اطلاعات زمین‌شناسی و لایه‌نگاری آن تا پایان ارزیابی محرمانه نگه داشته می‌شود."]}, {"id": "res-1", "subject": "Reservoir", "tag": "جریان دارسی و پایدار", "title": "Darcy's Law (Linear, Radial, Spherical) — معادله دارسی در جریان پایدار و شبه‌پایدار", "formula": "q = 7.08&times;10<sup>-3</sup> &times; (k &middot; h) / (&mu; &middot; B) &times; (P<sub>e</sub> - P<sub>w</sub>) / [ln(r<sub>e</sub>/r<sub>w</sub>) - 0.75 + S]", "units": "q: STB/D &nbsp;|&nbsp; k: mD &nbsp;|&nbsp; h: ft &nbsp;|&nbsp; &mu;: cP &nbsp;|&nbsp; P: psi", "keyPoint": "در جریان پایدار (Steady-State) فشار مرزی P_e ثابت است (مخرج ln(r_e/r_w))؛ اما در جریان شبه‌پایدار (PSS) با مرز بسته و فشار متوسط مخزن P_avg، عدد 3/4 (0.75) از ln(r_e/r_w) کسر می‌شود.", "params": [["k &middot; h", "ظرفیت جریانی مخزن (Flow Capacity)", "mD·ft"], ["k / &mu;", "قابلیت تحرک (Mobility, &lambda;)", "mD/cP"], ["(k &middot; h) / (&mu; &middot; B)", "قابلیت جابجایی (Transmissibility)", "mD·ft/(cP·rb/STB)"], ["&phi; &middot; c<sub>t</sub> &middot; h", "ظرفیت ذخیره‌سازی (Storage Capacity)", "ft/psi"]], "notes": ["در جریان خطی (واحدهای میدانی): q = 1.127&times;10<sup>-3</sup> &times; (k &middot; A / &mu;B) &times; (&Delta;P / L &plusmn; 0.433 &gamma; cos&theta;).", "در جریان گازی (واحدهای میدانی): q<sub>sc</sub> = 703&times;10<sup>-6</sup> &times; (k &middot; h) / (T &middot; &mu; &middot; Z) &times; (P<sub>e</sub>² - P<sub>w</sub>²) / [ln(r<sub>e</sub>/r<sub>w</sub>) - 0.75 + S + Dq].", "در جریان کروی (Spherical Flow، مثلاً چاه نیمه‌نفوذی): q = 14.16&times;10<sup>-3</sup> &times; [k / (&mu; B)] &times; (P<sub>e</sub> - P<sub>w</sub>) / (1/r<sub>w</sub> - 1/r<sub>e</sub>)؛ و در حالت PSS مخرج (1/r<sub>w</sub> - 3/2r<sub>e</sub>) یا (1/r<sub>w</sub> - 9/5r<sub>e</sub>) است."], "calc": {"title": "ماشین‌حساب دبی جریان شعاعی نفت (PSS / SS)", "fields": [{"id": "k", "label": "تراوایی k (mD)", "val": 85}, {"id": "h", "label": "ضخامت h (ft)", "val": 45}, {"id": "dp", "label": "افت فشار (Pavg - Pwf) (psi)", "val": 450}, {"id": "mu", "label": "ویسکوزیته μ (cP)", "val": 1.4}, {"id": "bo", "label": "ضریب حجمی Bo", "val": 1.25}, {"id": "s", "label": "اسکین S", "val": 2}], "fn": "const q=0.00708*v.k*v.h*v.dp/(v.mu*v.bo*(Math.log(1500/0.35)-0.75+v.s)); return `q (PSS, re/rw=1500/0.35) = <b>${q.toFixed(1)} STB/D</b> | PI = <b>${(q/v.dp).toFixed(3)} STB/D/psi</b>`;"}}, {"id": "res-2", "subject": "Reservoir", "tag": "معادله انتشار و گذرا", "title": "Diffusivity Equation & Radius of Investigation — معادله انتشار، ضریب پخش هیدرولیکی و شعاع بررسی", "formula": "&eta; = 6.328 &times; k / (&phi; &middot; &mu; &middot; c<sub>t</sub>) &nbsp;&nbsp;|&nbsp;&nbsp; r<sub>inv</sub> = &radic;(4 &middot; &eta; &middot; t) &nbsp;&nbsp;[t: day]", "units": "&eta;: ft²/day (یا 0.0002637 در حالت t: hr) &nbsp;|&nbsp; r<sub>inv</sub>: ft &nbsp;|&nbsp; k: mD", "keyPoint": "مدت زمانی که طول می‌کشد تا موج افت فشار به مرز مخزن برسد (Readjustment Time) تنها تابع خواص سنگ و سیال (&eta; و r<sub>e</sub>) است و هیچ ربطی به مقدار دبی تولیدی ندارد.", "params": [["&eta;", "ضریب پخش هیدرولیکی (Hydraulic Diffusivity)", "ft²/day"], ["c<sub>t</sub>", "تراکم‌پذیری کل: S<sub>o</sub>c<sub>o</sub> + S<sub>w</sub>c<sub>w</sub> + S<sub>g</sub>c<sub>g</sub> + c<sub>f</sub>", "psi⁻¹"], ["r<sub>inv</sub>", "شعاع بررسی: خطی &radic;(2&eta;t)، شعاعی &radic;(4&eta;t)، کروی &radic;(6&eta;t)", "ft"]], "notes": ["در جریان ناپایدار (USS)، دبی تولیدی فقط اندازه افت فشار را تغییر می‌دهد و زمان رسیدن به حالت PSS (t<sub>pss</sub> = r<sub>e</sub>² / 4&eta;) را کم و زیاد نمی‌کند.", "فروض معادله انتشار: محیط متخلخل همگن و همسانگرد با ضخامت ثابت، سیال تک‌فاز با تراکم‌پذیری کم و ثابت، گرادیان فشار کوچک، صرف‌نظر از نیروی گرانش و معتبر بودن قانون دارسی."], "calc": {"title": "ماشین‌حساب ضریب پخش (η) و شعاع بررسی (r_inv)", "fields": [{"id": "k", "label": "تراوایی k (mD)", "val": 50}, {"id": "phi", "label": "تخلخل φ (کسر)", "val": 0.18}, {"id": "mu", "label": "ویسکوزیته μ (cP)", "val": 1.2}, {"id": "ct", "label": "تراکم‌پذیری کل ct (10⁻⁶ psi⁻¹)", "val": 15}, {"id": "t", "label": "زمان تولید t (hr)", "val": 24}], "fn": "const eta_hr=0.0002637*v.k/(v.phi*v.mu*v.ct*1e-6); const rinv=Math.sqrt(4*eta_hr*v.t); return `η = <b>${eta_hr.toFixed(1)} ft²/hr</b> | شعاع بررسی r_inv = <b>${rinv.toFixed(1)} ft</b>`;"}}, {"id": "res-3", "subject": "Reservoir", "tag": "رژیم‌های جریان", "title": "Flow Regimes (USS, PSS, SS) — مقایسه رژیم‌های جریان ناپایدار، شبه‌پایدار و پایدار", "formula": "USS: &part;P/&part;t = f(r,t) &nbsp;|&nbsp; PSS: &part;P/&part;t = cte &lt; 0 &nbsp;|&nbsp; SS: &part;P/&part;t = 0", "units": "طبقه‌بندی رفتار فشار مخزن در زمان‌های مختلف تولید", "keyPoint": "در رژیم شبه‌پایدار (PSS)، افت فشار در تمام نقاط مخزن با سرعت ثابت (dP/dt = -0.23395 qB / [c_t V_p]) کاهش می‌یابد زیرا مرز خارجی بسته (No-Flow) است.", "svg": "<svg viewBox='0 0 420 150' class='w-full max-w-lg mx-auto bg-white rounded-lg border border-slate-200 p-2'><line x1='45' y1='125' x2='395' y2='125' stroke='#475569' stroke-width='1.5'/><line x1='45' y1='125' x2='45' y2='15' stroke='#475569' stroke-width='1.5'/><text x='390' y='140' font-size='10' fill='#334155' text-anchor='end'>Time (t)</text><text x='18' y='25' font-size='10' fill='#334155' transform='rotate(-90 18 25)' text-anchor='end'>P_wf</text><path d='M 45,30 Q 85,55 150,68' fill='none' stroke='#2563eb' stroke-width='2.2'/><line x1='150' y1='68' x2='375' y2='115' stroke='#dc2626' stroke-width='2.2'/><line x1='150' y1='68' x2='375' y2='68' stroke='#059669' stroke-width='2.2' stroke-dasharray='5,3'/><line x1='150' y1='20' x2='150' y2='125' stroke='#94a3b8' stroke-dasharray='3,3'/><text x='98' y='35' font-size='9.5' fill='#2563eb' text-anchor='middle' font-weight='bold'>Transient (USS)</text><text x='275' y='60' font-size='9.5' fill='#059669' font-weight='bold'>Steady-State (SS: ∂P/∂t = 0)</text><text x='275' y='108' font-size='9.5' fill='#dc2626' font-weight='bold'>PSS (Closed Boundary)</text></svg>", "table": {"headers": ["رژیم جریان", "شرط مرزی خارجی", "رفتار فشار (∂P/∂t)", "مثال فیزیکی در مخزن"], "rows": [["Transient (USS / Infinite-Acting)", "موج افت فشار هنوز به مرز نرسیده", "تابع مکان و زمان", "چاه‌های تازه بازشده یا مراحل اولیه آزمایش چاه."], ["Pseudosteady-State (PSS)", "مرز بسته بدون جریان (No-Flow)", "ثابت و منفی (خطی با زمان)", "مخزن حجمی (Volumetric) بدون سفره آب فعال."], ["Steady-State (SS)", "مرز فشار ثابت (Constant Pressure)", "صفر (فشار در هر نقطه ثابت)", "سفره آبده قوی (Strong Water Drive) یا تزریق آب/گاز."]]}, "notes": ["زمان ترابری واقعی (Transport Time): t = L / v<sub>act</sub> که v<sub>act</sub> = v<sub>app</sub> / &phi;."]}, {"id": "res-4", "subject": "Reservoir", "tag": "جریان غیردارسی", "title": "Non-Darcy (Forchheimer) Turbulent Flow — جریان آشفته غیردارسی و ضریب پوسته ظاهری", "formula": "-dP/dr = (&mu; / 1.127k) u + &beta; &rho; u² &nbsp;&nbsp;|&nbsp;&nbsp; S' = S + D &middot; q", "units": "Re = &rho; u &radic;k / &mu; &gt; 10 (آستانه آشفتگی) &nbsp;|&nbsp; &Delta;P<sub>turb</sub> = F &middot; q²", "keyPoint": "با دو برابر شدن دبی تولیدی (q)، افت فشار آشفتگی (F·q²) چهار برابر و جمله D·q دو برابر می‌شود؛ این اثر به ویژه در چاه‌های گازی با دبی بالا شدید است.", "params": [["&beta;", "ضریب سرعت بالا (High-Velocity / Turbulence Factor)", "ft⁻¹"], ["D", "ضریب جریان غیردارسی (Non-Darcy Coefficient)", "(STB/D)⁻¹ یا (MSCF/D)⁻¹"], ["S'", "ضریب پوسته ظاهری (Apparent Skin = S + Dq)", "بدون بعد"]], "notes": ["در جریان شبه‌پایدار دور از چاه، به دلیل پایین بودن سرعت سیال معمولاً جریان آشفته نداریم؛ افت فشار غیردارسی عمدتاً در اطراف دهانه چاه (r_w) رخ می‌دهد."]}, {"id": "res-5", "subject": "Reservoir", "tag": "رژیم‌های جریان", "title": "Dietz Shape Factor (CA) — ضریب شکل دیتز برای نواحی تخلیه غیردایره ای", "formula": "ln(r<sub>e</sub> / r<sub>w</sub>) = 0.5 &times; ln[(10.06 / C<sub>A</sub>) &times; (A / r<sub>w</sub>²)] &nbsp;&nbsp;|&nbsp;&nbsp; t<sub>DA</sub> = 0.000264 &times; (k &middot; t) / (&phi; &middot; &mu; &middot; c<sub>t</sub> &middot; A)", "units": "A: مساحت ناحیه تخلیه (ft²) &nbsp;|&nbsp; 1 Acre = 43,560 ft²", "keyPoint": "ضریب C_A برای لحاظ کردن هندسه غیر دایره‌ای سطح تخلیه و موقعیت چاه در آن به کار می‌رود و تنها در رژیم جریان PSS (و نه در رژیم گذرا) تاثیر دارد.", "table": {"headers": ["شکل ناحیه تخلیه و موقعیت چاه", "ضریب شکل C_A", "آستانه شروع PSS (t_DA)"], "rows": [["دایره (چاه در مرکز)", "31.62", "0.1"], ["مربع (چاه در مرکز)", "30.88", "0.1"], ["شش‌ضلعی منظم (چاه در مرکز)", "31.60", "0.1"], ["مستطیل 2:1 (چاه در مرکز)", "21.84", "0.3"], ["مربع (چاه نزدیک گوشه / نامتقارن)", "0.58 – 4.86", "0.5 – 0.9"]]}, "notes": ["جدول دیتز برای چاه‌های با دبی ثابت در مرز بسته کاربرد دارد و در آزمایش‌های چاه و معادله جریان PSS استفاده می‌شود."]}, {"id": "res-6", "subject": "Reservoir", "tag": "مکانیزم‌های تولید", "title": "Reservoir Drive Mechanisms & Recovery — مکانیزم‌های تولید مخزن و ضریب بازیافت", "formula": "RF = N<sub>p</sub> / N (Oil) &nbsp;&nbsp;|&nbsp;&nbsp; RF = G<sub>p</sub> / G (Gas)", "units": "مقایسه جامع مکانیزم‌های تخلیه طبیعی مخازن نفتی و گازی", "keyPoint": "تراکم‌پذیری سنگ و سیال کمترین ضریب بازیافت (۱-۳٪) و تخلیه ثقلی/سفره آبده قوی بیشترین ضریب بازیافت طبیعی (تا ۵۰-۷۵٪) را دارند.", "table": {"headers": ["مکانیزم تولید (Drive Mechanism)", "روند فشار مخزن", "روند GOR (R_p)", "تولید آب", "ضریب بازیافت (RF)"], "rows": [["Rock & Fluid Expansion (تک‌فاز بالای Pb)", "افت بسیار سریع فشار", "ثابت (برابر R_si)", "صفر / ناچیز", "1% – 3%"], ["Solution Gas Drive (گاز محلول)", "افت سریع و مداوم", "ابتدا ثابت، سپس افزایش شدید و در انتها کاهش", "صفر / ناچیز", "5% – 30% (متوسط ~20%)"], ["Gas Cap Drive (کلاهک گازی)", "افت تدریجی و ملایم", "افزایش مداوم با رسیدن کلاهک به چاه", "صفر / ناچیز", "20% – 40%"], ["Water Drive (سفره آبده)", "فشار تقریباً ثابت (بسته به قدرت آبده)", "تقریباً ثابت", "افزایش شدید Water Cut پس از Breakthrough", "35% – 75%"], ["Gravity Drainage (تخلیه ثقلی)", "افت سریع یا کنترل‌شده", "کم (در صورت تکمیل چاه در پایین)", "ناچیز", "40% – 80%"]]}, "notes": ["در مخازن گازی حجمی، نمودار P/Z بر حسب G_p خطی است و امتداد آن در P/Z=0 ذخیره اولیه گاز درجا (OGIP) را می‌دهد؛ در حضور سفره آبده این نمودار به سمت بالا خم می‌شود."]}, {"id": "rck-1", "subject": "Rock Property", "tag": "تخلخل و تراکم‌پذیری", "title": "Porosity, Packing & Compressibility — تخلخل، آرایش دانه‌ها و تراکم‌پذیری سنگ", "formula": "&phi; = V<sub>p</sub> / V<sub>b</sub> = (V<sub>b</sub> - V<sub>m</sub>) / V<sub>b</sub> &nbsp;&nbsp;|&nbsp;&nbsp; c<sub>f</sub> = (1 / V<sub>p</sub>)(&part;V<sub>p</sub> / &part;P) &nbsp;&nbsp;|&nbsp;&nbsp; &phi; = &phi;<sub>0</sub>[1 + c<sub>p</sub>(P - P<sub>0</sub>)]", "units": "&phi;: کسر یا درصد &nbsp;|&nbsp; c<sub>f</sub>: psi⁻¹ &nbsp;|&nbsp; Subsidence = &Delta;V<sub>b</sub> / Area = c<sub>p</sub> &middot; h &middot; &phi; &middot; &Delta;P", "keyPoint": "آرایش مکعبی (Cubic) بیشترین تخلخل ایده‌آل (47.6%) و آرایش رومبوهدرال (Rhombohedral) کمترین تخلخل ایده‌آل (26.0%) را برای کره‌های یکسان دارد و به شعاع کره وابسته نیست.", "table": {"headers": ["نوع آرایش (Packing)", "تخلخل تئوری (%)", "اندازه‌گیری آزمایشگاهی V_b و V_m"], "rows": [["Cubic (مکعبی - ناپایدارترین)", "47.6%", "V_b: روش ارشمیدس (W_sat - W_imm)/ρ_fluid، پوشش پارافین، پیکنومتر جیوه."], ["Orthorhombic (ارتورومبیک)", "39.5%", "V_m (حجم ماتریکس): قانون بویل (تخلخل‌سنج هلیوم)، (W_dry - W_imm)/ρ_fluid."], ["Rhombohedral (رومبوهدرال - متراکم‌ترین)", "26.0%", "تخلخل موثر: تابع دانه، سیمان، Packing و تورم رس‌هاست."]]}, "notes": ["در مخازن شکاف‌دار طبیعی (Warren-Root): تخلخل کل &phi;<sub>t</sub> = &phi;<sub>f</sub> + (1 - &phi;<sub>f</sub>)&phi;<sub>m</sub>.", "فرونشست زمین (Subsidence) ناشی از افت فشار مخزن: &Delta;h = c<sub>p</sub> &middot; h &middot; &phi; &middot; &Delta;P."], "calc": {"title": "ماشین‌حساب تخلخل (روش وزنی / اشباع) و فرونشست", "fields": [{"id": "wsat", "label": "وزن اشباع در هوا Wsat (g)", "val": 52.4}, {"id": "wdry", "label": "وزن خشک Wdry (g)", "val": 47.8}, {"id": "wimm", "label": "وزن غوطه‌ور Wimm (g)", "val": 30.2}, {"id": "rho", "label": "چگالی سیال ρ (g/cc)", "val": 1.02}], "fn": "const vp=(v.wsat-v.wdry)/v.rho; const vb=(v.wsat-v.wimm)/v.rho; const phi=(vp/vb)*100; return `Vp = <b>${vp.toFixed(2)} cc</b> | Vb = <b>${vb.toFixed(2)} cc</b> | تخلخل φ = <b>${phi.toFixed(2)}%</b>`;"}}, {"id": "rck-2", "subject": "Rock Property", "tag": "اشباع سیالات", "title": "Fluid Saturation & Core Extraction — اشباع سیالات و روش‌های استخراج مغزه", "formula": "S<sub>w</sub> + S<sub>o</sub> + S<sub>g</sub> = 1 &nbsp;&nbsp;|&nbsp;&nbsp; S<sub>w,avg</sub> = &Sigma;(S<sub>wi</sub> &phi;<sub>i</sub> h<sub>i</sub>) / &Sigma;(&phi;<sub>i</sub> h<sub>i</sub>)", "units": "S<sub>i</sub> = V<sub>i</sub> / V<sub>p</sub>", "keyPoint": "برای میانگین‌گیری اشباع سیال در لایه‌های مختلف مخزن، همواره وزن‌دهی نسبت به (&phi; · h) انجام می‌شود، نه فقط ضخامت (h).", "notes": ["روش‌های آزمایشگاهی تعیین اشباع در مغزه: ۱) Retort Distillation (حرارت دادن تا 650°C / 1200°F — سریع اما ممکن است آب بلوری رس‌ها را هم خارج کند) ۲) Dean-Stark Extraction (تقطیر با بخار تولوئن — بسیار دقیق برای S_w) ۳) Soxhlet / ASTM Extractor.", "در روش Dean-Stark: S<sub>o</sub> = (W<sub>wet</sub> - W<sub>dry</sub> - W<sub>water</sub>) / (V<sub>p</sub> &times; &rho;<sub>o</sub>)."]}, {"id": "rck-3", "subject": "Rock Property", "tag": "تراوایی و جریان در مغزه", "title": "Permeability Averaging & Dykstra-Parsons — میانگین‌گیری تراوایی و ضریب ناهمگنی", "formula": "k<sub>parallel</sub> = &Sigma;(k<sub>i</sub>h<sub>i</sub>) / &Sigma;h<sub>i</sub> &nbsp;|&nbsp; k<sub>series</sub> = &Sigma;L<sub>i</sub> / &Sigma;(L<sub>i</sub>/k<sub>i</sub>) &nbsp;|&nbsp; V<sub>DP</sub> = (k<sub>50</sub> - k<sub>84.1</sub>) / k<sub>50</sub>", "units": "1 Darcy = 9.869&times;10⁻¹³ m² = 1000 mD &nbsp;|&nbsp; 0 &le; V<sub>DP</sub> &le; 1", "keyPoint": "در لایه‌های موازی از میانگین حسابی وزن‌دار، در لایه‌های سری از میانگین هارمونیک و در توزیع تصادفی (مانند یک لایه با نواحی مختلف) از میانگین هندسی (Geometric) استفاده می‌شود.", "notes": ["ضریب ناهمگنی دایکسترا-پارسونز (V<sub>DP</sub>): اگر V<sub>DP</sub> = 0 مخزن کاملاً همگن و اگر V<sub>DP</sub> &rarr; 1 مخزن کاملاً ناهمگن است.", "میانگین هندسی: k<sub>avg</sub> = exp[&Sigma;(h<sub>i</sub> ln k<sub>i</sub>) / &Sigma;h<sub>i</sub>] یا ریشه n-ام حاصل‌ضرب تراوایی‌ها."], "calc": {"title": "ماشین‌حساب میانگین تراوایی (موازی، سری و هندسی)", "fields": [{"id": "k1", "label": "k1 (mD)", "val": 120}, {"id": "k2", "label": "k2 (mD)", "val": 40}, {"id": "k3", "label": "k3 (mD)", "val": 200}], "fn": "const kp=(v.k1+v.k2+v.k3)/3; const ks=3/(1/v.k1+1/v.k2+1/v.k3); const kg=Math.cbrt(v.k1*v.k2*v.k3); return `موازی (ضخامت مساوی) = <b>${kp.toFixed(1)} mD</b> | سری = <b>${ks.toFixed(1)} mD</b> | هندسی = <b>${kg.toFixed(1)} mD</b>`;"}}, {"id": "rck-4", "subject": "Rock Property", "tag": "تراوایی و جریان در مغزه", "title": "Klinkenberg Gas Slippage Effect — اثر لغزش گاز کلینکنبرگ در مغزه‌ها", "formula": "k<sub>g</sub> = k<sub>l</sub> &times; (1 + b / P<sub>m</sub>) &nbsp;&nbsp;|&nbsp;&nbsp; P<sub>m</sub> = (P<sub>1</sub> + P<sub>2</sub>) / 2", "units": "k<sub>g</sub>: تراوایی ظاهری گاز &nbsp;|&nbsp; k<sub>l</sub>: تراوایی مطلق مایع (در 1/P<sub>m</sub> = 0)", "keyPoint": "تراوایی اندازه‌گیری‌شده با گاز همواره بزرگتر از تراوایی واقعی (مایع) است؛ هر چه جرم مولکولی گاز کوچکتر باشد (H₂ > N₂ > CO₂) و تراوایی سنگ کمتر باشد، اثر کلینکنبرگ شدیدتر است.", "svg": "<svg viewBox='0 0 380 155' class='w-full max-w-md mx-auto bg-white rounded-lg border border-slate-200 p-2'><line x1='45' y1='130' x2='350' y2='130' stroke='#475569' stroke-width='1.5'/><line x1='45' y1='130' x2='45' y2='15' stroke='#475569' stroke-width='1.5'/><text x='345' y='146' font-size='10' fill='#334155' text-anchor='end'>1 / P_m (psi⁻¹)</text><text x='18' y='25' font-size='10' fill='#334155' transform='rotate(-90 18 25)' text-anchor='end'>k_g (mD)</text><line x1='45' y1='95' x2='310' y2='30' stroke='#2563eb' stroke-width='2.2'/><line x1='45' y1='95' x2='310' y2='52' stroke='#059669' stroke-width='2' stroke-dasharray='4,3'/><line x1='45' y1='95' x2='310' y2='72' stroke='#d97706' stroke-width='2' stroke-dasharray='2,2'/><circle cx='45' cy='95' r='4' fill='#dc2626'/><text x='52' y='108' font-size='10' fill='#dc2626' font-weight='bold'>k_l (Liquid / Absolute k)</text><text x='314' y='32' font-size='9.5' fill='#2563eb'>H₂ (بیشترین لغزش)</text><text x='314' y='54' font-size='9.5' fill='#059669'>N₂</text><text x='314' y='74' font-size='9.5' fill='#d97706'>CO₂ (کمترین لغزش)</text></svg>", "notes": ["با افزایش فشار میانگین (P_m &rarr; &infin; یعنی 1/P_m &rarr; 0)، اثر لغزش از بین رفته و k_g به مقدار واقعی k_l همگرا می‌شود.", "رابطه فورچایمر در مغزه برای جداسازی جریان آشفته از لغزش استفاده می‌شود: (P₁² - P₂²) / (2L) = (&mu;/k) v + &beta; &rho; v²."], "calc": {"title": "ماشین‌حساب تراوایی مطلق (k_l) از اثر کلینکنبرگ", "fields": [{"id": "kg", "label": "تراوایی گاز kg (mD)", "val": 18.5}, {"id": "pm", "label": "فشار میانگین Pm (psia)", "val": 25}, {"id": "b", "label": "ضریب b کلینکنبرگ (psi)", "val": 5.2}], "fn": "const kl=v.kg/(1+v.b/v.pm); return `تراوایی واقعی مایع k_l = <b>${kl.toFixed(2)} mD</b>`;"}}, {"id": "rck-5", "subject": "Rock Property", "tag": "واحدهای جریانی و کوزنی", "title": "Kozeny-Carman, RQI, FZI & Flow Units — معادله کوزنی-کارمن و شاخص‌های کیفیت مخزن", "formula": "RQI = 0.0314 &times; &radic;(k / &phi;) &nbsp;&nbsp;|&nbsp;&nbsp; &phi;<sub>z</sub> = &phi; / (1 - &phi;) &nbsp;&nbsp;|&nbsp;&nbsp; FZI = RQI / &phi;<sub>z</sub>", "units": "RQI, FZI: &mu;m &nbsp;|&nbsp; k: mD &nbsp;|&nbsp; &phi;: کسر &nbsp;|&nbsp; &tau; = (L<sub>a</sub> / L)²", "keyPoint": "تمام نمونه‌های سنگی که در نمودار log(RQI) بر حسب log(&phi;_z) روی یک خط راست با شیب ۱ قرار می‌گیرند، دارای FZI یکسان بوده و متعلق به یک واحد جریانی هیدرولیکی (HFU) هستند.", "notes": ["معادله کوزنی-کارمن: k = &phi;³ / [k_z &middot; &tau; &middot; S<sub>g</sub>²(1 - &phi;)²] که S_p = 2/r سطح ویژه منافذ و S_g = S_p &middot; &phi;/(1-&phi;) سطح ویژه دانه‌هاست.", "شاخص سیال آزاد (FFI): FFI = &phi;(1 - S<sub>wi</sub>) و رابطه Timur برای تخمین تراوایی: k = 10⁴ &middot; &phi;⁴ &middot; [FFI / (&phi; - FFI)]²."], "calc": {"title": "ماشین‌حساب RQI و FZI", "fields": [{"id": "k", "label": "تراوایی k (mD)", "val": 100}, {"id": "phi", "label": "تخلخل φ (کسر)", "val": 0.2}], "fn": "const rqi=0.0314*Math.sqrt(v.k/v.phi); const phiz=v.phi/(1-v.phi); const fzi=rqi/phiz; return `RQI = <b>${rqi.toFixed(4)} μm</b> | φz = <b>${phiz.toFixed(3)}</b> | FZI = <b>${fzi.toFixed(4)} μm</b>`;"}}, {"id": "rck-6", "subject": "Rock Property", "tag": "خواص الکتریکی و آرچی", "title": "Archie's Equations & Resistivity Factor — معادلات آرچی و ضریب مقاومت سازند", "formula": "F<sub>R</sub> = R<sub>o</sub> / R<sub>w</sub> = a / &phi;<sup>m</sup> &nbsp;&nbsp;|&nbsp;&nbsp; I<sub>R</sub> = R<sub>t</sub> / R<sub>o</sub> = S<sub>w</sub><sup>-n</sup> &nbsp;&nbsp;|&nbsp;&nbsp; R<sub>w2</sub> = R<sub>w1</sub> &times; (T<sub>1</sub> + 6.77) / (T<sub>2</sub> + 6.77)", "units": "a &approx; 1 (یا 0.62/0.81 در ماسه‌سنگ) &nbsp;|&nbsp; m &approx; 2 (سیمان‌شدگی) &nbsp;|&nbsp; n &approx; 2 (اشباع)", "keyPoint": "حضور رس (Shale) در سازند باعث ایجاد رسانایی اضافه و کاهش ظاهری F_R می‌شود؛ همچنین در سنگ‌های نفت‌تر (Oil-Wet) به دلیل ناپیوستگی مسیر آب، توان اشباع n می‌تواند تا ۱۰ افزایش یابد.", "notes": ["ضریب پیچش (Tortuosity): F_R = &tau; / &phi; و در حالت کلی F_R تابع شوری، S_wir، دما و نوع رس است.", "در ماسه‌سنگ تمیز n &approx; 2 و در سازندهای شیلی n < 2 نیز گزارش می‌شود."], "calc": {"title": "ماشین‌حساب آرچی (F_R و اشباع آب S_w)", "fields": [{"id": "phi", "label": "تخلخل φ (کسر)", "val": 0.18}, {"id": "m", "label": "توان سیمان‌شدگی m", "val": 2.0}, {"id": "rw", "label": "Rw (ohm·m)", "val": 0.05}, {"id": "rt", "label": "Rt (ohm·m)", "val": 12.0}, {"id": "n", "label": "توان اشباع n", "val": 2.0}], "fn": "const fr=1/Math.pow(v.phi,v.m); const ro=fr*v.rw; const sw=Math.pow(ro/v.rt, 1/v.n); return `F_R = <b>${fr.toFixed(2)}</b> | Ro = <b>${ro.toFixed(3)} Ω·m</b> | Sw = <b>${(sw*100).toFixed(1)}%</b>`;"}}, {"id": "rck-7", "subject": "Rock Property", "tag": "فشار موئینگی و ترشوندگی", "title": "Capillary Pressure, Leverett J-Function & FWL — فشار موئینگی، تابع J و سطح آزاد آب", "formula": "P<sub>c</sub> = P<sub>nw</sub> - P<sub>w</sub> = (2 &sigma; cos&theta;) / r &nbsp;&nbsp;|&nbsp;&nbsp; J(S<sub>w</sub>) = 0.21645 &times; (P<sub>c</sub> / &sigma;) &times; &radic;(k / &phi;) &nbsp;&nbsp;|&nbsp;&nbsp; h = 144 P<sub>c</sub> / &Delta;&rho;", "units": "P<sub>c</sub>: psi &nbsp;|&nbsp; &sigma;: dyne/cm &nbsp;|&nbsp; k: mD &nbsp;|&nbsp; h: ارتفاع بالای FWL (ft) &nbsp;|&nbsp; &Delta;&rho;: pcf", "keyPoint": "سطح آزاد آب (FWL) جایی است که P_c = 0؛ اما سطح تماس آب و نفت (WOC) به اندازه ارتفاع فشار آستانه ورود (Displacement Pressure, P_d) بالاتر از FWL قرار دارد.", "svg": "<svg viewBox='0 0 400 165' class='w-full max-w-md mx-auto bg-white rounded-lg border border-slate-200 p-2'><line x1='45' y1='140' x2='370' y2='140' stroke='#475569' stroke-width='1.5'/><line x1='45' y1='140' x2='45' y2='15' stroke='#475569' stroke-width='1.5'/><text x='365' y='155' font-size='10' fill='#334155' text-anchor='end'>Sw (Water Saturation)</text><text x='18' y='25' font-size='10' fill='#334155' transform='rotate(-90 18 25)' text-anchor='end'>Pc / Height</text><path d='M 90,22 C 94,85 130,108 320,122' fill='none' stroke='#dc2626' stroke-width='2.2'/><path d='M 90,22 C 110,98 165,126 260,140' fill='none' stroke='#2563eb' stroke-width='2' stroke-dasharray='4,3'/><line x1='90' y1='20' x2='90' y2='140' stroke='#94a3b8' stroke-dasharray='3,3'/><text x='90' y='152' font-size='9' fill='#475569' text-anchor='middle'>Swir</text><text x='260' y='152' font-size='9' fill='#2563eb' text-anchor='middle'>1-Sor</text><circle cx='320' cy='122' r='3.5' fill='#dc2626'/><text x='325' y='115' font-size='9' fill='#dc2626'>Pd (Entry)</text><text x='165' y='72' font-size='9.5' fill='#dc2626' font-weight='bold'>Drainage</text><text x='175' y='118' font-size='9.5' fill='#2563eb'>Imbibition</text></svg>", "notes": ["تبدیل فشار موئینگی آزمایشگاه به مخزن: P<sub>c,res</sub> = P<sub>c,lab</sub> &times; [(&sigma; cos&theta;)<sub>res</sub> / (&sigma; cos&theta;)<sub>lab</sub>].", "روش‌های اندازه‌گیری P_c: ۱) صفحه متخلخل (Restored State — دقیق ولی کند) ۲) تزریق جیوه (MICP — سریع‌ترین) ۳) سانتریفیوژ.", "پدیده پسماند (Hysteresis) بین منحنی Drainage و Imbibition به دلیل تفاوت زاویه تماس پیشرونده و پس‌رونده (&theta;<sub>advancing</sub> > &theta;<sub>receding</sub>) و اثر Ink-bottle است.", "معادله Brooks-Corey: P<sub>c</sub> = P<sub>th</sub> &middot; S<sub>eff</sub><sup>-1/&lambda;</sup> که S<sub>eff</sub> = (S<sub>w</sub> - S<sub>wr</sub>) / (1 - S<sub>wr</sub> - S<sub>nwr</sub>)."], "calc": {"title": "ماشین‌حساب تبدیل Pc آزمایشگاهی به ارتفاع ستون نفت (h)", "fields": [{"id": "pc", "label": "فشار موئینگی مخزن Pc (psi)", "val": 12.5}, {"id": "rw", "label": "چگالی آب ρw (pcf)", "val": 64.5}, {"id": "ro", "label": "چگالی نفت ρo (pcf)", "val": 48.0}], "fn": "const h=144*v.pc/(v.rw-v.ro); return `ارتفاع بالای FWL = <b>${h.toFixed(1)} ft</b>`;"}}, {"id": "rck-8", "subject": "Rock Property", "tag": "فشار موئینگی و ترشوندگی", "title": "Wettability Measurement & Classification — ترشوندگی و روش‌های کمی اندازه‌گیری", "formula": "I<sub>AH</sub> = I<sub>w</sub> - I<sub>o</sub> &nbsp;&nbsp;|&nbsp;&nbsp; I<sub>USBM</sub> = log(A<sub>1</sub> / A<sub>2</sub>)", "units": "طبقه‌بندی ترشوندگی (Contact Angle, Amott-Harvey, USBM)", "keyPoint": "ترشوندگی بر توزیع سیالات در منافذ، شکل منحنی‌های تراوایی نسبی و ضریب بازیافت تزریق آب تاثیر مستقیم دارد؛ در سنگ‌های آب‌تر (Water-Wet) بازیافت آب بهینه‌تر است.", "table": {"headers": ["روش اندازه‌گیری", "آب‌تر (Water-Wet)", "خنثی / میانی (Neutral)", "نفت‌تر (Oil-Wet)"], "rows": [["زاویه تماس (Contact Angle, θ)", "0° < θ < 62° (یا < 75°)", "62° < θ < 133° (حدود 90°)", "133° < θ < 180°"], ["شاخص آموت-هاروی (I_AH = Iw - Io)", "+0.3 تا +1.0 (قوی)", "-0.1 تا +0.1", "-1.0 تا -0.3 (قوی)"], ["شاخص سانتریفیوژ USBM (log A1/A2)", "> 0 (مثبت)", "≈ 0", "< 0 (منفی)"]]}, "notes": ["روش‌های اندازه‌گیری زاویه تماس: Sessile Drop و Wilhelmy Plate (&theta; = arccos(F / L&sigma;)).", "اثر ژامن (Jamin Effect): مقاومت در برابر عبور قطرات فاز غیرتر از گلوگاه‌های باریک به دلیل نیروهای موئینگی."]}, {"id": "rck-9", "subject": "Rock Property", "tag": "تراوایی نسبی", "title": "Relative Permeability, Mobility & Fractional Flow — تراوایی نسبی، نسبت تحرک و کسر جریانی", "formula": "M = &lambda;<sub>w</sub> / &lambda;<sub>o</sub> = (k<sub>rw</sub>/&mu;<sub>w</sub>) / (k<sub>ro</sub>/&mu;<sub>o</sub>) &nbsp;&nbsp;|&nbsp;&nbsp; f<sub>w</sub> = 1 / (1 + 1/M) &nbsp;&nbsp;|&nbsp;&nbsp; N<sub>c</sub> = (&mu; v) / (&sigma; cos&theta;)", "units": "0 &le; k<sub>ro</sub> + k<sub>rw</sub> &lt; 1 &nbsp;|&nbsp; M &le; 1 (جابجایی پایدار/مطلوب)", "keyPoint": "در نقطه تقاطع منحنی‌های تراوایی نسبی (k_rw = k_ro)، اگر S_w > 50% باشد سنگ آب‌تر (Water-Wet) و اگر S_w < 50% باشد سنگ نفت‌تر (Oil-Wet) است (قانون کریگ).", "svg": "<svg viewBox='0 0 400 160' class='w-full max-w-md mx-auto bg-white rounded-lg border border-slate-200 p-2'><line x1='45' y1='135' x2='370' y2='135' stroke='#475569' stroke-width='1.5'/><line x1='45' y1='135' x2='45' y2='15' stroke='#475569' stroke-width='1.5'/><text x='365' y='150' font-size='10' fill='#334155' text-anchor='end'>Sw</text><text x='18' y='25' font-size='10' fill='#334155' transform='rotate(-90 18 25)' text-anchor='end'>kr</text><path d='M 85,25 Q 150,95 295,135' fill='none' stroke='#16a34a' stroke-width='2.3'/><path d='M 85,135 Q 230,122 295,75' fill='none' stroke='#2563eb' stroke-width='2.3'/><line x1='215' y1='20' x2='215' y2='135' stroke='#dc2626' stroke-dasharray='4,3'/><text x='215' y='148' font-size='9' fill='#dc2626' text-anchor='middle'>Crossover (Sw &gt; 50% &rarr; Water-Wet)</text><text x='125' y='45' font-size='9.5' fill='#16a34a' font-weight='bold'>kro</text><text x='275' y='65' font-size='9.5' fill='#2563eb' font-weight='bold'>krw</text></svg>", "notes": ["با افزایش عدد موئینگی (N_c = &mu;v / &sigma;cos&theta;) یا کاهش کشش سطحی (IFT)، اشباع باقیمانده نفت (S_or) کاهش یافته و تراوایی نسبی هر دو فاز افزایش می‌یابد.", "روش‌های اندازه‌گیری k_r: پایدار (Penn State، تک‌مغزه، Hassler) و ناپایدار (Buckley-Leverett / Welge / JBN)."]}, {"id": "twp-1", "subject": "Two Phase", "tag": "مبانی جریان دوفازی", "title": "General Energy Equation & Pressure Gradient — معادله عمومی انرژی و اجزای افت فشار", "formula": "(dP/dL)<sub>total</sub> = (dP/dL)<sub>ele</sub> + (dP/dL)<sub>fric</sub> + (dP/dL)<sub>acc</sub>", "units": "هیدرواستاتیک (80-95% در چاه عمودی) &nbsp;|&nbsp; اصطکاکی (غالب در خط لوله افقی)", "keyPoint": "در چاه‌های عمودی ۸۰ تا ۹۵ درصد افت فشار کل مربوط به ستون هیدرواستاتیک (Elevation) است، اما در خط لوله افقی جزء گرانشی صفر بوده و افت فشار اصطکاکی غالب است (شتاب معمولاً ناچیز است مگر در گاز با سرعت بالا).", "params": [["(dP/dL)<sub>ele</sub>", "افت فشار هیدرواستاتیک: &rho;<sub>s</sub> &middot; g &middot; sin(&theta;) / (144 g<sub>c</sub>)", "psi/ft"], ["(dP/dL)<sub>fric</sub>", "افت فشار اصطکاکی: (2 f<sub>F</sub> &rho; v<sub>m</sub>²) / (g<sub>c</sub> D) یا (f<sub>M</sub> &rho; v<sub>m</sub>²) / (2 g<sub>c</sub> D)", "psi/ft"], ["f<sub>M</sub> vs f<sub>F</sub>", "ضریب اصطکاک مودی = 4 &times; ضریب اصطکاک فانینگ (f<sub>F</sub> = 16/Re در آرام)", "بدون بعد"]], "notes": ["معادله پیوستگی در جریان دوفازی: به دلیل انتقال جرم بین فازها (تبخیر/میعان)، دبی جرمی هر تک‌فاز در طول لوله ثابت نیست، اما دبی جرمی کل ثابت است."]}, {"id": "twp-2", "subject": "Two Phase", "tag": "پارامترهای دوفازی", "title": "Velocities, Liquid Holdup (HL) & Slippage — سرعت‌ها، کسر ماندگاری مایع و لغزش فازها", "formula": "v<sub>sl</sub> = q<sub>L</sub>/A &nbsp;|&nbsp; v<sub>sg</sub> = q<sub>g</sub>/A &nbsp;|&nbsp; &lambda;<sub>L</sub> = v<sub>sl</sub>/v<sub>m</sub> &nbsp;|&nbsp; v<sub>s</sub> = v<sub>g</sub> - v<sub>L</sub> = v<sub>sg</sub>/(1-H<sub>L</sub>) - v<sub>sl</sub>/H<sub>L</sub>", "units": "H<sub>L</sub>: کسر حجمی واقعی مایع در لوله &nbsp;|&nbsp; &lambda;<sub>L</sub>: کسر بدون لغزش (No-Slip)", "keyPoint": "چون گاز معمولاً سریع‌تر از مایع حرکت می‌کند (لغزش مثبت: v_g > v_L)، مایع در لوله انباشته شده و کسر ماندگاری واقعی مایع (H_L) بزرگتر از کسر بدون لغزش (&lambda;_L) است.", "params": [["H<sub>L</sub>", "Liquid Holdup: کسر حجمی مقطع اشغال‌شده توسط مایع", "0 تا 1"], ["&lambda;<sub>L</sub>", "No-Slip Holdup: q<sub>L</sub> / (q<sub>L</sub> + q<sub>g</sub>)", "0 تا 1"], ["&rho;<sub>s</sub>", "چگالی مخلوط با لغزش: &rho;<sub>L</sub> H<sub>L</sub> + &rho;<sub>g</sub> (1 - H<sub>L</sub>)", "lb/ft³"], ["&rho;<sub>n</sub>", "چگالی بدون لغزش: &rho;<sub>L</sub> &lambda;<sub>L</sub> + &rho;<sub>g</sub> (1 - &lambda;<sub>L</sub>)", "lb/ft³"]], "notes": ["اندازه‌گیری مستقیم H_L در آزمایشگاه با بستن هم‌زمان دو شیر سریع (Quick-Closing Valves) در ابتدا و انتهای بازه لوله انجام می‌شود.", "در جریان رو به پایین ممکن است سرعت مایع از گاز بیشتر شود و H_L < &lambda;_L رخ دهد."], "calc": {"title": "ماشین‌حساب سرعت‌های ظاهری، واقعی و لغزش", "fields": [{"id": "vsl", "label": "سرعت ظاهری مایع vsl (ft/s)", "val": 2.5}, {"id": "vsg", "label": "سرعت ظاهری گاز vsg (ft/s)", "val": 10.0}, {"id": "hl", "label": "کسر ماندگاری مایع HL (کسر)", "val": 0.35}], "fn": "const vm=v.vsl+v.vsg; const lam=v.vsl/vm; const vl=v.vsl/v.hl; const vg=v.vsg/(1-v.hl); const vs=vg-vl; return `vm = <b>${vm.toFixed(2)} ft/s</b> | λL = <b>${lam.toFixed(3)}</b><br>vL = <b>${vl.toFixed(2)} ft/s</b> | vg = <b>${vg.toFixed(2)} ft/s</b> | Slip vs = <b>${vs.toFixed(2)} ft/s</b>`;"}}, {"id": "twp-3", "subject": "Two Phase", "tag": "رژیم‌های جریان دوفازی", "title": "Vertical & Horizontal Flow Regimes — الگوها و نقشه‌های رژیم جریان دوفازی", "formula": "Bubble &rarr; Slug &rarr; Churn (Transition) &rarr; Annular (Vertical) | Stratified / Wavy / Slug / Annular (Horizontal)", "units": "الگوهای فیزیکی جریان هم‌زمان گاز و مایع در لوله", "keyPoint": "در جریان عمودی رو به بالا، رژیم حبابی (Bubble) کمترین افت فشار لغزشی را دارد و رژیم حلقوی (Annular) در سرعت‌های بالای گاز رخ می‌دهد؛ در جریان افقی به دلیل گرانش، رژیم‌های لایه‌ای (Stratified) و موجی (Wavy) شکل می‌گیرند.", "svg": "<svg viewBox='0 0 420 130' class='w-full max-w-lg mx-auto bg-white rounded-lg border border-slate-200 p-2'><rect x='15' y='25' width='85' height='45' fill='#e0f2fe' stroke='#0284c7' rx='4'/><circle cx='35' cy='38' r='4' fill='#fff' stroke='#0284c7'/><circle cx='58' cy='48' r='5' fill='#fff' stroke='#0284c7'/><circle cx='78' cy='36' r='3.5' fill='#fff' stroke='#0284c7'/><text x='57' y='88' font-size='9.5' text-anchor='middle' font-weight='bold' fill='#0f172a'>Bubble (حبابی)</text><rect x='115' y='25' width='85' height='45' fill='#e0f2fe' stroke='#0284c7' rx='4'/><ellipse cx='145' cy='47' rx='18' ry='13' fill='#fff' stroke='#0284c7'/><ellipse cx='182' cy='47' rx='10' ry='12' fill='#fff' stroke='#0284c7'/><text x='157' y='88' font-size='9.5' text-anchor='middle' font-weight='bold' fill='#0f172a'>Slug (لخته‌ای)</text><rect x='215' y='25' width='85' height='45' fill='#e0f2fe' stroke='#0284c7' rx='4'/><rect x='215' y='34' width='85' height='27' fill='#fff'/><circle cx='245' cy='47' r='2' fill='#0284c7'/><circle cx='275' cy='44' r='2.5' fill='#0284c7'/><text x='257' y='88' font-size='9.5' text-anchor='middle' font-weight='bold' fill='#0f172a'>Annular (حلقوی)</text><rect x='315' y='25' width='85' height='45' fill='#fff' stroke='#0284c7' rx='4'/><path d='M 315,50 Q 335,44 357,50 T 400,50 L 400,70 L 315,70 Z' fill='#7dd3fc'/><text x='357' y='88' font-size='9.5' text-anchor='middle' font-weight='bold' fill='#0f172a'>Stratified / Wavy</text><text x='210' y='112' font-size='9.5' text-anchor='middle' fill='#475569'>افزایش سرعت گاز (v_sg) &rarr; انتقال از حبابی به لخته‌ای، متناوب و حلقوی/مه آلود</text></svg>", "notes": ["در لوله‌های افقی با دبی بالای آب، رژیم‌های حبابی پراکنده (Dispersed Bubble)، حبابی کشیده (Elongated Bubble) و لخته‌ای پدید می‌آیند.", "مدل Taitel-Dukler: مدل مکانیکی استاندارد برای پیش‌بینی انتقال مرزهای رژیم جریان در لوله‌های افقی و با شیب کم (بر اساس تعادل کلوین-هلمهولتز)."]}, {"id": "twp-4", "subject": "Two Phase", "tag": "روابط افت فشار دوفازی", "title": "Beggs & Brill and Vertical Correlations — مقایسه روش‌های تجربی جریان دوفازی", "formula": "H<sub>L</sub>(&theta;) = H<sub>L</sub>(0) &times; &psi; &nbsp;&nbsp;|&nbsp;&nbsp; &psi; = 1 + C [sin(1.8&theta;) - 0.333 sin³(1.8&theta;)]", "units": "طبقه‌بندی روش‌های Duns-Ros، Hagedorn-Brown، Orkiszewski، Aziz و Beggs-Brill", "keyPoint": "روش Beggs & Brill تنها روش تجربی کلاسیک است که برای تمام زوایا (افقی، شیب‌دار رو به بالا، رو به پایین و عمودی) کاربرد دارد و کسر مایع را با ضریب پالمر (&psi;) اصلاح می‌کند.", "table": {"headers": ["روش / همبستگی", "نوع جریان و رژیم‌ها", "ویژگی کلیدی و نکات امتحانی"], "rows": [["Hagedorn & Brown", "عمودی رو به بالا (بدون تفکیک رژیم)", "تنها برای جریان عمودی؛ فرض لغزش در محاسبه H_L با اعداد بدون بعد (N_Lv, N_gv, N_d, N_L)؛ اگر H_L < λ_L شود از λ_L استفاده می‌کند."], ["Duns & Ros", "عمودی رو به بالا (۳ رژیم)", "تفکیک رژیم بر اساس N_gv و N_Lv؛ ارائه رابطه دقیق برای جریان مه آلود (Mist/Annular)؛ در نظر گرفتن زبری لوله."], ["Orkiszewski", "عمودی رو به بالا (۴ رژیم)", "مبتنی بر داده‌های واقعی میادین نفتی؛ ترکیب Griffith-Wallis (حبابی/لخته‌ای) و Duns-Ros (مه آلود) با ضریب توزیع مایع (&Gamma;)."], ["Aziz, Govier & Fogarasi", "عمودی رو به بالا (مکانیکی)", "مبتنی بر مکانیزم‌های انتقال مرز رژیم‌ها؛ تنها روشی که معمولاً مقدار H_L را کمتر از سایر روش‌ها پیش‌بینی می‌کند."], ["Beggs & Brill", "همه زوایا (-90° تا +90°)", "بر مبنای آزمایش در لوله‌های اکریلیک صاف؛ ۳ رژیم (جداشده، متناوب، توزیع‌شده)؛ بیشترین H_L در +50° و کمترین در -50°."], ["Lockhart-Martinelli / Dukler", "افقی", "برای خطوط لوله افقی؛ Dukler نیمه‌تجربی و دقیق‌تر از Lockhart-Martinelli است."]]}, "notes": ["در جریان عمودی رو به پایین (مثل تزریق بخار یا خطوط سکوهای دریایی)، روش Beggs & Brill و Mukherjee & Brill مطرح هستند؛ در زاویه -70° تا -90° جریان لایه‌ای کاملاً ناپدید می‌شود.", "ضریب پالمر (&psi;) در روش Beggs-Brill برای لوله‌های با شیب منفی بزرگتر از لوله‌های با شیب مثبت است (یا بسته به علامت C در حدود -50° مینیمم H_L رخ می‌دهد)."]}, {"id": "twp-5", "subject": "Two Phase", "tag": "تضمین جریان (Flow Assurance)", "title": "Pigging, Minimum Gas Velocity & Erosional Velocity — توپک‌رانی و سرعت فرسایشی", "formula": "v<sub>sg,min</sub> = 100 / &radic;(&rho;<sub>g</sub> / &rho;<sub>L</sub>) &nbsp;(یا 12 ft/s) &nbsp;&nbsp;|&nbsp;&nbsp; v<sub>e</sub> = C / &radic;&rho;<sub>m</sub>", "units": "v<sub>e</sub>: ft/s (API RP 14E: C = 100 برای پیوسته، 125 متناوب)", "keyPoint": "اگر سرعت ظاهری گاز در خطوط انتقال گاز میعانی از حداقل سرعت لازم کمتر شود، مایع در نقاط گود خط لوله انباشته شده (Liquid Loading / Slugging) و نیاز به توپک‌رانی (Pigging) پیدا می‌شود.", "notes": ["در سرعت‌های زیر حدود 12 ft/s در خطوط لوله گاز میعانی، جریان لخته‌ای شدید ایجاد می‌شود و با انجام عملیات پیگ‌رانی (Pigging) مایعات جمع‌شده تخلیه می‌شوند."]}, {"id": "prd-1", "subject": "Production", "tag": "عملکرد چاه (IPR)", "title": "Productivity Index & Vogel IPR — شاخص بهره‌دهی و معادله ووگل", "formula": "q<sub>o</sub> / q<sub>o,max</sub> = 1 - 0.2(P<sub>wf</sub> / P<sub>r</sub>) - 0.8(P<sub>wf</sub> / P<sub>r</sub>)²", "units": "q<sub>o,max</sub> = AOF &nbsp;|&nbsp; P<sub>r</sub> &le; P<sub>b</sub> (مخزن اشباع) &nbsp;|&nbsp; J = q / (P<sub>r</sub> - P<sub>wf</sub>)", "keyPoint": "برای مخزن تحت اشباع (P_r > P_b) تا زمانی که P_wf &ge; P_b باشد منحنی IPR خطی است؛ با افت P_wf به زیر فشار حباب، آزادسازی گاز باعث کاهش تراوایی نسبی نفت و خمیده‌شدن منحنی (معادله ترکیبی ووگل) می‌شود.", "svg": "<svg viewBox='0 0 390 155' class='w-full max-w-md mx-auto bg-white rounded-lg border border-slate-200 p-2'><line x1='45' y1='130' x2='360' y2='130' stroke='#475569' stroke-width='1.5'/><line x1='45' y1='130' x2='45' y2='15' stroke='#475569' stroke-width='1.5'/><text x='355' y='145' font-size='10' fill='#334155' text-anchor='end'>Flow Rate q (STB/D)</text><text x='18' y='25' font-size='10' fill='#334155' transform='rotate(-90 18 25)' text-anchor='end'>P_wf (psi)</text><path d='M 45,25 L 155,70 Q 250,105 320,130' fill='none' stroke='#2563eb' stroke-width='2.3'/><path d='M 45,115 Q 150,80 315,28' fill='none' stroke='#dc2626' stroke-width='2.2'/><circle cx='192' cy='83' r='4.5' fill='#059669'/><text x='198' y='77' font-size='9.5' fill='#059669' font-weight='bold'>Operating Point</text><text x='110' y='45' font-size='9.5' fill='#2563eb' font-weight='bold'>IPR (Inflow)</text><text x='275' y='52' font-size='9.5' fill='#dc2626' font-weight='bold'>TPR / VLP (Outflow)</text><text x='320' y='142' font-size='9' fill='#2563eb' text-anchor='middle'>AOF</text></svg>", "params": [["J (PI)", "شاخص بهره‌دهی: 7.08&times;10⁻³ k h / [&mu; B (ln(r_e/r_w) - 0.75 + S)]", "STB/D/psi"], ["q<sub>b</sub>", "دبی در فشار حباب: J &times; (P<sub>r</sub> - P<sub>b</sub>)", "STB/D"], ["AOF", "حداکثر دبی باز مطلق (در P<sub>wf</sub> = 0): q<sub>b</sub> + (J &middot; P<sub>b</sub>) / 1.8", "STB/D"], ["FE", "راندمان جریان (برای چاه آسیب‌دیده Standing): &Delta;P<sub>ideal</sub> / &Delta;P<sub>actual</sub>", "بدون بعد"]], "notes": ["معادله فتکوویچ (Fetkovich): q<sub>o</sub> = C(P<sub>r</sub>² - P<sub>wf</sub>²)ⁿ یا q<sub>o</sub> / q<sub>max</sub> = [1 - (P<sub>wf</sub> / P<sub>r</sub>)²]ⁿ؛ مناسب برای جریان آشفته و پیش‌بینی آینده با C_f / C_p = P_rf / P_rp.", "در روش ووگل برای چاه‌های با تولید آب بالا (تا ~97% Water Cut)، به جای q_o از دبی کل مایع q_L = q_o + q_w استفاده می‌شود."], "calc": {"title": "ماشین‌حساب IPR ووگل (ساده و ترکیبی)", "fields": [{"id": "pr", "label": "فشار مخزن Pr (psi)", "val": 3200}, {"id": "pb", "label": "فشار حباب Pb (psi)", "val": 2400}, {"id": "j", "label": "شاخص بهره‌دهی J (STB/D/psi)", "val": 1.5}, {"id": "pwf", "label": "فشار ته چاه Pwf (psi)", "val": 1400}], "fn": "let q=0, aof=0; if(v.pr<=v.pb){ aof=(v.j*v.pr)/1.8; q=aof*(1-0.2*(v.pwf/v.pr)-0.8*Math.pow(v.pwf/v.pr,2)); } else { const qb=v.j*(v.pr-v.pb); aof=qb+(v.j*v.pb)/1.8; if(v.pwf>=v.pb){ q=v.j*(v.pr-v.pwf); } else { q=qb+(v.j*v.pb/1.8)*(1-0.2*(v.pwf/v.pb)-0.8*Math.pow(v.pwf/v.pb,2)); } } return `دبی تولیدی qo = <b>${q.toFixed(1)} STB/D</b> | حداکثر دبی AOF = <b>${aof.toFixed(1)} STB/D</b>`;"}}, {"id": "prd-2", "subject": "Production", "tag": "تحلیل گرهی و چوک", "title": "Nodal Analysis & Choke Performance — تحلیل گرهی (IPR-TPR) و معادلات چوک", "formula": "P<sub>2</sub> / P<sub>1</sub> &le; [2 / (k + 1)]<sup>k/(k-1)</sup> &nbsp;|&nbsp; Gilbert: P<sub>wh</sub> = 17.4 &times; (GLR<sup>0.546</sup> &times; q<sub>L</sub>) / S<sub>ch</sub><sup>1.89</sup>", "units": "S<sub>ch</sub>: اندازه چوک بر حسب 1/64 inch (Bean Size) &nbsp;|&nbsp; P<sub>2</sub>/P<sub>1</sub> &le; 0.55 (گاز طبیعی، k=1.28)", "keyPoint": "در جریان بحرانی (Critical / Sonic Flow) از میان چوک، سرعت سیال به سرعت صوت می‌رسد؛ بنابراین دبی عبوری از چوک مستقل از فشار پایین‌دستی (P_2 / Separator) شده و نوسانات خط لوله به چاه منتقل نمی‌شود.", "notes": ["در تحلیل گرهی (Nodal Analysis): فشار گره از سمت بالادست P<sub>node,in</sub> = P<sub>r</sub> - &Delta;P<sub>res</sub> و از سمت پایین‌دست P<sub>node,out</sub> = P<sub>sep</sub> + &Delta;P<sub>flowline</sub> + &Delta;P<sub>choke</sub> + &Delta;P<sub>tubing</sub> است.", "اثر تغییرات بر نقطه کار (IPR-TPR): افزایش فشار سرچاهی یا کاهش قطر تیوبینگ منحنی TPR را به بالا/چپ منتقل کرده و دبی را کاهش می‌دهد؛ اسیدکاری/تحریک منحنی IPR را به راست می‌برد."], "calc": {"title": "ماشین‌حساب چوک گیلبرت (Gilbert Critical Choke)", "fields": [{"id": "ql", "label": "دبی مایع qL (STB/D)", "val": 1200}, {"id": "glr", "label": "نسبت گاز به مایع GLR (SCF/STB)", "val": 600}, {"id": "s", "label": "سایز چوک S (1/64 in)", "val": 32}], "fn": "const pwh=(10*Math.pow(v.glr/1000,0.546)*v.ql)/Math.pow(v.s,1.89)*100/2.3; const p_gil=435*Math.pow(v.glr/1000,0.546)*v.ql/Math.pow(v.s,1.89); return `فشار سرچاهی گیلبرت (GLR بر حسب MSCF/STB) Pwh = <b>${p_gil.toFixed(1)} psia</b>`;"}}, {"id": "prd-3", "subject": "Production", "tag": "اسکین و تحریک چاه", "title": "Skin Components, Hawkins & Acidizing — اجزای پوسته، فرمول هاوکینز و اسیدکاری ماتریکس", "formula": "S<sub>d</sub> = (k / k<sub>s</sub> - 1) &times; ln(r<sub>s</sub> / r<sub>w</sub>) &nbsp;&nbsp;|&nbsp;&nbsp; r'<sub>w</sub> = r<sub>w</sub> &middot; e<sup>-S</sup> &nbsp;&nbsp;|&nbsp;&nbsp; S<sub>total</sub> = S<sub>d</sub> + S<sub>p</sub> + S<sub>perf</sub> + S<sub>pseudo</sub>", "units": "S &gt; 0: آسیب سازند &nbsp;|&nbsp; S &lt; 0: تحریک (اسیدکاری یا شکاف هیدرولیکی)", "keyPoint": "در اسیدکاری ماتریکس ماسه‌سنگ، مرحله Preflush (معمولاً HCl) برای انحلال کربنات‌ها و جلوگیری از رسوب فلوراید کلسیم (CaF₂) هنگام تزریق اسید گل (HCl + HF) ضروری است.", "notes": ["در مخازن کربناته از اسید کلریدریک (HCl 15-28%) و در مخازن ماسه‌سنگی از مخلوط HCl + HF (Mud Acid) استفاده می‌شود.", "در اسیدکاری ماتریکس، فشار تزریق باید همواره کمتر از فشار شکست سازند (P_frac) نگه داشته شود."], "calc": {"title": "ماشین‌حساب اسکین هاوکینز و شعاع موثر چاه (r'w)", "fields": [{"id": "k", "label": "تراوایی بکر k (mD)", "val": 100}, {"id": "ks", "label": "تراوایی ناحیه آسیب‌دیده ks (mD)", "val": 20}, {"id": "rs", "label": "شعاع آسیب rs (ft)", "val": 2.0}, {"id": "rw", "label": "شعاع چاه rw (ft)", "val": 0.35}], "fn": "const s=(v.k/v.ks - 1)*Math.log(v.rs/v.rw); const rwp=v.rw*Math.exp(-s); return `اسکین آسیب Sd = <b>${s.toFixed(2)}</b> | شعاع موثر r'w = <b>${rwp.toFixed(4)} ft</b>`;"}}, {"id": "prd-4", "subject": "Production", "tag": "اسکین و تحریک چاه", "title": "Hydraulic Fracturing Mechanics — مکانیک شکست هیدرولیکی، تنش‌ها و راندمان سیال", "formula": "P<sub>bd</sub> = 3 &sigma;<sub>h,min</sub> - &sigma;<sub>H,max</sub> - P<sub>p</sub> + T<sub>o</sub> &nbsp;&nbsp;|&nbsp;&nbsp; &eta;<sub>e</sub> = V<sub>frac</sub> / V<sub>inj</sub> = (2 x<sub>f</sub> h<sub>f</sub> w) / (q<sub>i</sub> t<sub>i</sub>)", "units": "&sigma;'<sub>h</sub> = [&nu; / (1 - &nu;)] &sigma;'<sub>v</sub> &nbsp;|&nbsp; &nu;<sub>shale</sub> &approx; 0.25, &nu;<sub>sand</sub> &approx; 0.15", "keyPoint": "شکاف هیدرولیکی همواره عمود بر کمترین تنش اصلی (&sigma;_h,min) و در امتداد بیشترین تنش افقی (&sigma;_H,max) باز می‌شود.", "notes": ["فشار سرچاهی شکست: P<sub>sur</sub> = P<sub>bd</sub> - &Delta;P<sub>h</sub> + &Delta;P<sub>fric</sub> + &Delta;P<sub>perf</sub>.", "گرادیان شکست سازند: F<sub>g</sub> = P<sub>bd</sub> / D (psi/ft)."]}, {"id": "prd-5", "subject": "Production", "tag": "فرازآوری مصنوعی", "title": "Artificial Lift (SRP & Gas Lift) — فرازآوری مصنوعی (پمپ میله‌ای و فرازآوری با گاز)", "formula": "q<sub>SRP</sub> = 0.1484 &times; A<sub>p</sub> &times; S<sub>p</sub> &times; N &times; E<sub>v</sub> &nbsp;&nbsp;|&nbsp;&nbsp; P<sub>inj</sub> = P<sub>sur</sub> &times; exp(0.01875 &times; &gamma;<sub>g</sub> H / Z T)", "units": "A<sub>p</sub>: in² &nbsp;|&nbsp; S<sub>p</sub>: Stroke (in) &nbsp;|&nbsp; N: SPM &nbsp;|&nbsp; E<sub>v</sub>: 0.7–0.8 &nbsp;|&nbsp; q: bbl/day", "keyPoint": "در فرازآوری با گاز (Gas Lift)، تزریق گاز در فضای حلقوی باعث کاهش چگالی متوسط ستون سیال درون لوله مغزی و کاهش فشار ته چاه می‌شود.", "notes": ["در پمپ میله‌ای (Sucker Rod Pump)، توان هیدرولیکی لازم: HHP = 7.36&times;10⁻⁶ &times; q &times; &Delta;P (یا متناسب با ارتفاع بالابری خالص و دبی)."], "calc": {"title": "ماشین‌حساب دبی پمپ میله‌ای (SRP)", "fields": [{"id": "d", "label": "قطر پیستون پمپ d (in)", "val": 2.0}, {"id": "sp", "label": "طول کورس Stroke (in)", "val": 74}, {"id": "spm", "label": "ضربات در دقیقه (SPM)", "val": 12}, {"id": "ev", "label": "راندمان حجمی Ev (کسر)", "val": 0.75}], "fn": "const ap=Math.PI*v.d*v.d/4; const q=0.1484*ap*v.sp*v.spm*v.ev; return `دبی پمپ SRP = <b>${q.toFixed(1)} bbl/day</b> (مساحت پلانجر = ${ap.toFixed(2)} in²)`;"}}, {"id": "wts-1", "subject": "Well Testing", "tag": "مبانی و متغیرهای بدون بعد", "title": "Dimensionless Variables & Diffusivity — متغیرهای بدون بعد فشار، زمان و ذخیره چاه", "formula": "P<sub>D</sub> = 7.08&times;10<sup>-3</sup> (k h / q &mu; B)(P<sub>i</sub> - P<sub>wf</sub>) &nbsp;&nbsp;|&nbsp;&nbsp; t<sub>D</sub> = 0.0002637 (k t) / (&phi; &mu; c<sub>t</sub> r<sub>w</sub>²)", "units": "P<sub>D</sub> = 0.5 (ln t<sub>D</sub> + 0.809) + S &nbsp;(Line-Source Solution برای t<sub>D</sub> &gt; 100)", "keyPoint": "در زمان‌های طولانی جریان شعاعی بی‌نهایت (t_D > 100)، حل تابع نمایی انتگرالی (-0.5 Ei(-r_D²/4t_D)) به تقریب لگاریتمی ساده تبدیل می‌شود.", "notes": ["ضریب ذخیره چاه بدون بعد: C<sub>D</sub> = 0.8936 &times; C<sub>s</sub> / (&phi; c<sub>t</sub> h r<sub>w</sub>²).", "در چاه با مرز بسته و شکل دایره‌ای در PSS: P<sub>D</sub> = 2&pi; t<sub>DA</sub> + 0.5 ln(2.2458 A / [C<sub>A</sub> r<sub>w</sub>²]) + S."]}, {"id": "wts-2", "subject": "Well Testing", "tag": "تست افت و ساخت فشار", "title": "Drawdown & Buildup (Horner Plot) — تحلیل تست افت فشار و ساخت فشار (نمودار هورنر)", "formula": "m = 162.6 (q &mu; B) / (k h) &nbsp;&nbsp;|&nbsp;&nbsp; S = 1.151 [ (P<sub>1hr</sub> - P<sub>wf</sub>)/m - log(k / [&phi; &mu; c<sub>t</sub> r<sub>w</sub>²]) + 3.23 ]", "units": "Horner: P<sub>ws</sub> vs log[(t<sub>p</sub> + &Delta;t) / &Delta;t] &nbsp;|&nbsp; t<sub>p</sub> = 24 N<sub>p</sub> / q<sub>last</sub>", "keyPoint": "در نمودار نیمه‌لگاریتمی هورنر (ساخت فشار)، شیب خط راست ناحیه میانی (MTR) تراوایی مخزن (k) را می‌دهد و امتداد آن به محور عمودی در زمان بی‌نهایت (نسبت هورنر = ۱) فشار اولیه یا برون‌یابی‌شده P* را مشخص می‌کند.", "svg": "<svg viewBox='0 0 400 155' class='w-full max-w-md mx-auto bg-white rounded-lg border border-slate-200 p-2'><line x1='45' y1='130' x2='370' y2='130' stroke='#475569' stroke-width='1.5'/><line x1='45' y1='130' x2='45' y2='15' stroke='#475569' stroke-width='1.5'/><text x='365' y='145' font-size='9.5' fill='#334155' text-anchor='end'>log[(tp + Δt)/Δt]  &larr; زمان بسته بودن بیشتر</text><text x='18' y='25' font-size='10' fill='#334155' transform='rotate(-90 18 25)' text-anchor='end'>P_ws (psi)</text><path d='M 340,120 Q 280,105 245,82 L 135,45 Q 90,34 45,32' fill='none' stroke='#2563eb' stroke-width='2.3'/><line x1='45' y1='15' x2='245' y2='82' stroke='#dc2626' stroke-width='1.5' stroke-dasharray='4,3'/><circle cx='45' cy='15' r='3.5' fill='#dc2626'/><text x='52' y='22' font-size='9.5' fill='#dc2626' font-weight='bold'>P* (at ratio=1)</text><text x='295' y='105' font-size='9' fill='#64748b'>ETR (WBS)</text><text x='190' y='52' font-size='9.5' fill='#2563eb' font-weight='bold'>MTR (Slope = -m)</text><text x='85' y='48' font-size='9' fill='#059669'>LTR (Boundary)</text></svg>", "params": [["ETR", "ناحیه اولیه (Early Time Region): تحت تاثیر Wellbore Storage و Skin", "ساعات اولیه"], ["MTR", "ناحیه میانی (Middle Time Region): جریان شعاعی بی‌نهایت (IARF)", "تعیین k و S"], ["LTR", "ناحیه پایانی (Late Time Region): اثر مرزهای مخزن (گسل/مرز بسته)", "تعیین حدود مخزن"]], "notes": ["روش MDH (Miller-Dyes-Hutchinson): رسم P<sub>ws</sub> بر حسب log(&Delta;t)؛ زمانی که t<sub>p</sub> &gt;&gt; &Delta;t باشد یا چاه قبل از بستن به PSS رسیده باشد کاربرد دارد.", "زمان معادل اگرول (Agarwal Equivalent Time): &Delta;t<sub>e</sub> = (&Delta;t &middot; t<sub>p</sub>) / (&Delta;t + t<sub>p</sub>)؛ برای استفاده از نمودارهای تایپ‌کرو Drawdown در تست Buildup.", "افت فشار ناشی از پوسته: &Delta;P<sub>s</sub> = 0.87 &middot; m &middot; S و نسبت آسیب (Damage Ratio): DR = 1 / FE."], "calc": {"title": "ماشین‌حساب تراوایی (k) و اسکین (S) از نمودار نیمه‌لگاریتمی", "fields": [{"id": "q", "label": "دبی تولید q (STB/D)", "val": 850}, {"id": "mu", "label": "ویسکوزیته μ (cP)", "val": 1.2}, {"id": "bo", "label": "Bo (bbl/STB)", "val": 1.28}, {"id": "h", "label": "ضخامت h (ft)", "val": 40}, {"id": "m", "label": "شیب خط راست m (psi/cycle)", "val": 42}, {"id": "dp1", "label": "|P1hr - Pwf| (psi)", "val": 310}], "fn": "const k=(162.6*v.q*v.mu*v.bo)/(v.m*v.h); const s=1.151*(v.dp1/v.m - Math.log10(k/(0.18*v.mu*1.5e-5*0.35*0.35)) + 3.23); const dps=0.87*v.m*s; return `تراوایی k = <b>${k.toFixed(2)} mD</b> | اسکین S (با φ=0.18, ct=15e-6, rw=0.35) = <b>${s.toFixed(2)}</b><br>ΔPs = <b>${dps.toFixed(1)} psi</b>`;"}}, {"id": "wts-3", "subject": "Well Testing", "tag": "مشتق فشار و تایپ‌کرو", "title": "Bourdet Pressure Derivative & Diagnostic Signatures — نمودار مشتق فشار و تشخیص رژیم جریان", "formula": "P'<sub>D</sub> = dP<sub>D</sub> / d(ln t<sub>D</sub>) = t<sub>D</sub> &middot; (dP<sub>D</sub> / dt<sub>D</sub>) &nbsp;&nbsp;|&nbsp;&nbsp; (d&Delta;P / d ln t)<sub>IARF</sub> = 70.6 (q &mu; B) / (k h)", "units": "نمودار تمام‌لگاریتمی (Log-Log) تغییرات فشار و مشتق فشار بر حسب زمان", "keyPoint": "مشتق فشار ابزار اصلی تشخیص رژیم‌های جریان در چاه‌آزمایی مدرن است: جریان شعاعی بی‌نهایت (IARF) خط افقی با مقدار 0.5 (یا 70.6 q&mu;B/kh) و ذخیره چاه (WBS) خط مستقیم با شیب +1 است.", "svg": "<svg viewBox='0 0 420 165' class='w-full max-w-lg mx-auto bg-white rounded-lg border border-slate-200 p-2'><line x1='45' y1='140' x2='390' y2='140' stroke='#475569' stroke-width='1.5'/><line x1='45' y1='140' x2='45' y2='15' stroke='#475569' stroke-width='1.5'/><text x='385' y='155' font-size='9.5' fill='#334155' text-anchor='end'>log (Δt)</text><text x='18' y='25' font-size='9.5' fill='#334155' transform='rotate(-90 18 25)' text-anchor='end'>log (ΔP, ΔP')</text><path d='M 55,125 L 115,65 Q 145,45 185,42 L 350,35' fill='none' stroke='#2563eb' stroke-width='2.2'/><path d='M 55,125 L 115,65 Q 135,55 150,75 Q 175,92 205,92 L 290,92 L 355,48' fill='none' stroke='#dc2626' stroke-width='2.2'/><text x='72' y='88' font-size='9' fill='#dc2626' font-weight='bold'>Slope = 1 (WBS)</text><text x='135' y='40' font-size='9' fill='#2563eb' font-weight='bold'>ΔP</text><text x='245' y='85' font-size='9.5' fill='#dc2626' font-weight='bold'>IARF (Derivative = 0.5)</text><text x='350' y='42' font-size='9' fill='#dc2626'>PSS (Slope=1)</text></svg>", "table": {"headers": ["الگوی شیب روی مشتق فشار (Log-Log)", "رژیم جریان / پدیده فیزیکی متناظر"], "rows": [["شیب +1 (روی ΔP و ΔP' منطبق)", "اثر ذخیره چاه (Wellbore Storage - WBS)"], ["شیب 0 (خط افقی ثابت)", "جریان شعاعی بی‌نهایت (IARF) — تعیین k"], ["برآمدگی (Hump) در زمان اولیه", "اسکین مثبت یا تفکیک فازها (Phase Segregation) در چاه"], ["شیب +0.5 (1/2)", "جریان خطی (Linear Flow): شکاف هیدرولیکی با هدایت بالا یا کانال باریک"], ["شیب +0.25 (1/4)", "جریان دوخطی (Bilinear Flow): شکاف هیدرولیکی با هدایت محدود"], ["دره V-شکل (Dip) قبل از خط افقی", "مخزن شکاف‌دار طبیعی (Dual-Porosity: Warren-Root)"], ["شیب +1 در زمان پایانی", "رژیم شبه‌پایدار (PSS - مرزهای بسته مخزن)"], ["سقوط شدید به سمت پایین در انتها", "مرز فشار ثابت (سفره آبده قوی یا کلاهک گازی)"]]}, "notes": ["در تایپ‌کروهای Gringarten و Ramey برای تعیین k و C_D از مختصات Match Point استفاده می‌شود: k = 141.2 (q &mu; B / h) &times; (P_D / &Delta;P)_MP."]}, {"id": "wts-4", "subject": "Well Testing", "tag": "مرزها و گسل‌ها", "title": "Boundary & Fault Detection (Image Wells) — تشخیص گسل‌ها و مرزهای مخزن", "formula": "m<sub>2</sub> = 2 m<sub>1</sub> (Single Sealing Fault) &nbsp;&nbsp;|&nbsp;&nbsp; &theta; = 360° &times; (m<sub>1</sub> / m<sub>2</sub>) &nbsp;&nbsp;|&nbsp;&nbsp; d = 0.0122 &radic;(k t<sub>x</sub> / &phi; &mu; c<sub>t</sub>)", "units": "d: فاصله چاه تا گسل (ft) &nbsp;|&nbsp; t<sub>x</sub>: زمان تقاطع دو خط راست (hr)", "keyPoint": "وجود یک گسل ناتراوا باعث دو برابر شدن شیب خط راست نیمه‌لگاریتمی (از m به 2m) و دو برابر شدن مقدار خط افقی مشتق فشار (از 0.5 به 1.0) می‌شود.", "notes": ["در اصل برهم‌نهی (Superposition) و چاه‌های تصویری (Image Wells): برای مرز ناتراوا از چاه تصویری هم‌علامت (تولیدی-تولیدی) و برای مرز فشار ثابت از چاه تصویری با علامت مخالف (تولیدی-تزریقی) استفاده می‌شود.", "در دو گسل متقاطع با زاویه &theta;، نسبت شیب دوم به اول برابر 2&pi;/&theta; است؛ با کوچک شدن زاویه &theta; رفتار مخزن شبیه کانال (جریان خطی با شیب 0.5 در مشتق) می‌شود."]}, {"id": "wts-5", "subject": "Well Testing", "tag": "چاه‌های گازی و ویژه", "title": "Gas Well Testing & Deliverability — چاه‌آزمایی گاز (شبه‌فشار) و تست‌های توان تولید", "formula": "m(P) = 2 &int; (P / &mu; Z) dP &nbsp;&nbsp;|&nbsp;&nbsp; m(P<sub>i</sub>) - m(P<sub>wf</sub>) = 1637 (q<sub>g</sub> T / k h) [log(k t / &phi; &mu; c<sub>t</sub> r<sub>w</sub>²) - 3.23 + 0.87 S']", "units": "q<sub>g</sub>: MSCF/D &nbsp;|&nbsp; S' = S + D q<sub>g</sub> &nbsp;|&nbsp; P &lt; 2000 psi: روش P² &nbsp;|&nbsp; P &gt; 3000 psi: روش P", "keyPoint": "روش شبه‌فشار گاز حقیقی m(P) دقیق‌ترین روش در تمام محدوده‌های فشار است؛ برای جداسازی اسکین مکانیکی (S) از ضریب آشفتگی (D)، آزمایش حداقل با ۲ یا چند دبی (Multi-Rate) لازم است.", "notes": ["تست‌های توان تولید گاز (Deliverability): ۱) Flow-After-Flow (Backpressure — مناسب تراوایی بالا که سریع به PSS می‌رسند) ۲) Isochronal (بستن چاه بین دبی‌ها تا P_i — مناسب تراوایی کم) ۳) Modified Isochronal (زمان بستن مساوی زمان تولید، بدون نیاز به رسیدن به P_i).", "در تست چاه افقی: به ترتیب رژیم‌های جریان عبارتند از: ۱) شعاعی اولیه (صفحه عمودی y-z) ۲) خطی میانی (در طول چاه) ۳) شبه‌شعاعی پایانی (PRSF)."]}, {"id": "wlg-1", "subject": "Well Logging", "tag": "لاگ‌های الکتریکی و SP", "title": "Spontaneous Potential (SP) Log & Rw — نمودار پتانسیل خودزا (SP) و تعیین شوری آب سازند", "formula": "SSP = -K<sub>c</sub> &times; log(R<sub>mf,e</sub> / R<sub>we</sub>) &nbsp;&nbsp;|&nbsp;&nbsp; K<sub>c</sub> = 61 + 0.133 &times; T(°F)", "units": "SSP: mV &nbsp;|&nbsp; انحراف به چپ (منفی): R<sub>mf</sub> &gt; R<sub>w</sub> (حالت عادی آب شور)", "keyPoint": "لاگ SP فقط در گل پایه آبی (نه گل روغنی) کار می‌کند و برای تفکیک لایه‌های متخلخل و تراوا از شیل و محاسبه R_w به کار می‌رود؛ مقدار SSP مستقل از تخلخل و ضخامت تهاجم است.", "svg": "<svg viewBox='0 0 380 145' class='w-full max-w-md mx-auto bg-white rounded-lg border border-slate-200 p-2'><line x1='290' y1='15' x2='290' y2='130' stroke='#64748b' stroke-width='1.5' stroke-dasharray='4,3'/><text x='290' y='12' font-size='9.5' fill='#475569' text-anchor='middle' font-weight='bold'>Shale Baseline</text><path d='M 290,22 L 290,45 Q 285,52 135,55 L 135,95 Q 285,98 290,105 L 290,125' fill='none' stroke='#2563eb' stroke-width='2.4'/><text x='210' y='78' font-size='10' fill='#2563eb' text-anchor='middle' font-weight='bold'>Permeable Sand (Rmf &gt; Rw)</text><text x='135' y='48' font-size='9' fill='#dc2626' text-anchor='middle'>SSP (-mV)</text><text x='335' y='35' font-size='9' fill='#64748b' text-anchor='middle'>Shale</text><text x='335' y='115' font-size='9' fill='#64748b' text-anchor='middle'>Shale</text></svg>", "notes": ["اگر آب سازند شیرین‌تر از فیلترات گل باشد (R_w > R_mf)، انحراف SP به سمت راست (مثبت) خواهد بود.", "حضور هیدروکربن یا شیل پراکنده در ماسه‌سنگ باعث کاهش دامنه SP (Suppression) می‌شود."], "calc": {"title": "ماشین‌حساب SSP و تخمین Rwe", "fields": [{"id": "t", "label": "دمای سازند T (°F)", "val": 180}, {"id": "rmfe", "label": "مقاومت فیلترات گل Rmfe (Ω·m)", "val": 0.45}, {"id": "ssp", "label": "SSP قرائت‌شده (mV، مثلاً -75)", "val": -75}], "fn": "const kc=61+0.133*v.t; const rwe=v.rmfe/Math.pow(10, -v.ssp/kc); return `ضریب Kc = <b>${kc.toFixed(1)} mV</b> | Rwe = <b>${rwe.toFixed(4)} Ω·m</b>`;"}}, {"id": "wlg-2", "subject": "Well Logging", "tag": "لاگ‌های رادیواکتیو (GR)", "title": "Gamma Ray (GR), Spectral GR & Vsh — لاگ گامای طبیعی، طیف‌سنجی و محاسبه حجم شیل", "formula": "I<sub>GR</sub> = (GR<sub>log</sub> - GR<sub>clean</sub>) / (GR<sub>shale</sub> - GR<sub>clean</sub>) &nbsp;&nbsp;|&nbsp;&nbsp; Larionov (Tertiary): V<sub>sh</sub> = 0.083(2<sup>3.7 I<sub>GR</sub></sup> - 1)", "units": "GR: API &nbsp;|&nbsp; SGR تفکیک K (پتاسیم)، Th (توریم) و U (اورانیوم)", "keyPoint": "لاگ گامای معمولی (NGR) ممکن است ماسه‌سنگ‌های حاوی اورانیوم (Hot Sandstone) یا فلدسپات/میکا را به اشتباه شیل نشان دهد؛ لاگ طیف‌سنجی گاما (GRS/SGR) با حذف سهم اورانیوم، حجم واقعی شیل و سنگ منشأ را دقیق‌تر تعیین می‌کند.", "notes": ["سایر روابط غیرخطی حجم شیل: Clavier: V<sub>sh</sub> = 1.7 - &radic;[3.38 - (I<sub>GR</sub> + 0.7)²]؛ Larionov سنگ‌های قدیمی: V<sub>sh</sub> = 0.33(2<sup>2 I<sub>GR</sub></sup> - 1)؛ Steiber: V<sub>sh</sub> = I<sub>GR</sub> / (3 - 2 I<sub>GR</sub>).", "باریت موجود در گل حفاری باعث تضعیف اشعه گامای طبیعی می‌شود و نیازمند تصحیح است."], "calc": {"title": "ماشین‌حساب حجم شیل (V_sh) خطی و غیرخطی", "fields": [{"id": "gr", "label": "GR قرائت‌شده (API)", "val": 55}, {"id": "grc", "label": "GR لایه تمیز (API)", "val": 18}, {"id": "grs", "label": "GR شیل (API)", "val": 115}], "fn": "const igr=(v.gr-v.grc)/(v.grs-v.grc); const v_ter=0.083*(Math.pow(2,3.7*igr)-1); const v_old=0.33*(Math.pow(2,2*igr)-1); const v_cl=1.7-Math.sqrt(3.38-Math.pow(igr+0.7,2)); return `I_GR (خطی) = <b>${(igr*100).toFixed(1)}%</b> | لاریونوف جوان = <b>${(v_ter*100).toFixed(1)}%</b><br>لاریونوف قدیم = <b>${(v_old*100).toFixed(1)}%</b> | کلاویر = <b>${(v_cl*100).toFixed(1)}%</b>`;"}}, {"id": "wlg-3", "subject": "Well Logging", "tag": "لاگ‌های مقاومتی", "title": "Resistivity Logs & Invasion Profile — مقایسه لاگ‌های مقاومتی، پروفیل تهاجم و نمودار تورنادو", "formula": "R<sub>LLD</sub> = J<sub>LLD</sub> R<sub>xo</sub> + (1 - J<sub>LLD</sub>) R<sub>t</sub> &nbsp;&nbsp;|&nbsp;&nbsp; R<sub>t</sub> &approx; 1.7 R<sub>ILD</sub> - 0.7 R<sub>ILM</sub>", "units": "ترتیب شعاع بررسی: ML/MLL/MSFL &lt; SFL/LLS &lt; ILM &lt; LLD &lt; ILD", "keyPoint": "در گل پایه آبی با مقاومت کم (گل شور)، لاگ القایی (Induction) خطا دارد و باید از لترولاگ (DLL) استفاده کرد؛ در گل شیرین یا گل پایه روغنی (مقاوم) برعکس، لاگ القایی بهترین عملکرد را دارد.", "table": {"headers": ["ابزار مقاومتی", "شرایط گل مناسب", "شعاع بررسی و کاربرد اصلی"], "rows": [["ILD / ILM (القایی)", "گل غیررسانا (روغنی، هوا، آب شیرین)", "اندازه‌گیری رسانایی و Rt (در R_t > 100-200 Ω·m دقت کاهش می‌یابد)؛ تشخیص Annulus هیدروکربنی."], ["DLL (LLD / LLS متمرکز)", "گل رسانا / آب شور (Rmf << Rw)", "تفکیک عمودی بهتر از القایی در لایه‌های نازک؛ اندازه‌گیری Rt در سازندهای مقاوم."], ["MSFL / MLL / ML", "چسبیده به دیواره چاه (Pad)", "اندازه‌گیری مقاومت ناحیه شسته‌شده (Rxo) و تعیین S_or؛ جدایش مثبت ML نشانه لایه تراواست."]]}, "notes": ["نمودار تورنادو (Tornado Chart): برای تصحیح اثر تهاجم فیلترات گل و یافتن R_t واقعی و قطر تهاجم (d_i) از نسبت‌های R_ILD/R_SFL و R_ILM/R_SFL استفاده می‌شود."]}, {"id": "wlg-4", "subject": "Well Logging", "tag": "لاگ‌های تخلخل (صوتی، چگالی، نوترون)", "title": "Sonic (Acoustic) Log & Secondary Porosity — لاگ صوتی، ویلی، ریمر-هانت و CBL", "formula": "&phi;<sub>s</sub> = [(&Delta;t<sub>log</sub> - &Delta;t<sub>ma</sub>) / (&Delta;t<sub>f</sub> - &Delta;t<sub>ma</sub>)] &times; (1 / C<sub>p</sub>) &nbsp;&nbsp;|&nbsp;&nbsp; &phi;<sub>sec</sub> = &phi;<sub>ND</sub> - &phi;<sub>s</sub>", "units": "&Delta;t: &mu;s/ft (Sand 55.5, Lst 47.6, Dol 43.5, Fresh Water 189, Brine 171)", "keyPoint": "موج صوتی سریع‌ترین مسیر از میان ماتریکس را انتخاب کرده و حفره‌های ایزوله (Vugs/Fractures) را نمی‌بیند؛ بنابراین تخلخل صوتی نشان‌دهنده تخلخل اولیه است و اختلاف آن با نوترون-چگالی تخلخل ثانویه را می‌دهد.", "notes": ["تصحیح فشردگی شیل (Compaction Factor): برای شیل‌های غیرفشرده (&Delta;t<sub>sh</sub> > 100 &mu;s/ft) از ضریب C<sub>p</sub> = C &middot; &Delta;t<sub>sh</sub> / 100 استفاده می‌شود.", "معادله دقیق‌تر Raymer-Hunt: &phi;<sub>s</sub> = C<sub>RH</sub> &times; (&Delta;t<sub>log</sub> - &Delta;t<sub>ma</sub>) / &Delta;t<sub>log</sub> (که C<sub>RH</sub> &approx; 0.625 تا 0.67 در نبود گاز و 0.60 در حضور گاز).", "لاگ‌های چاه کیسینگ‌دار: CBL (Cement Bond Log) و VDL برای ارزیابی کیفیت چسبندگی سیمان به لوله جداری و سازند."], "calc": {"title": "ماشین‌حساب تخلخل صوتی (Wyllie و Raymer-Hunt)", "fields": [{"id": "dt", "label": "Δt قرائت‌شده (μs/ft)", "val": 74}, {"id": "dtma", "label": "Δt ماتریکس (55.5 ماسه، 47.6 آهک)", "val": 47.6}, {"id": "dtf", "label": "Δt سیال (189 آب شیرین)", "val": 189}, {"id": "cp", "label": "ضریب Cp (فشرده=1)", "val": 1.0}], "fn": "const pw=((v.dt-v.dtma)/(v.dtf-v.dtma))/v.cp*100; const prh=0.625*(v.dt-v.dtma)/v.dt*100; return `تخلخل Wyllie = <b>${pw.toFixed(2)}%</b> | تخلخل Raymer-Hunt = <b>${prh.toFixed(2)}%</b>`;"}}, {"id": "wlg-5", "subject": "Well Logging", "tag": "لاگ‌های تخلخل (صوتی، چگالی، نوترون)", "title": "Density (FDC/LDT) & Photoelectric (PEF) — لاگ چگالی و شاخص فوتوالکتریک", "formula": "&phi;<sub>D</sub> = (&rho;<sub>ma</sub> - &rho;<sub>b</sub>) / (&rho;<sub>ma</sub> - &rho;<sub>f</sub>)", "units": "&rho;<sub>ma</sub> (g/cc): Quartz 2.65 | Calcite 2.71 | Dolomite 2.87 | Anhydrite 2.98 | Halite 2.04", "keyPoint": "لاگ PEF (واحد b/e) مستقل از تخلخل بوده و مستقیماً عدد اتمی میانگین سنگ را می‌سنجد؛ بنابراین بهترین ابزار برای تفکیک دولومیت گازی از سنگ آهک یا انیدریت است.", "table": {"headers": ["کانی / سنگ", "چگالی ρ_ma (g/cc)", "شاخص PEF (b/e)", "زمان گذر صوت Δt_ma (μs/ft)"], "rows": [["ماسه سنگ (Quartz)", "2.65", "1.81 (≈ 2)", "55.5 (51–56)"], ["سنگ آهک (Calcite)", "2.71", "5.08 (≈ 5)", "47.6"], ["دولومیت (Dolomite)", "2.87", "3.14 (≈ 3)", "43.5"], ["انیدریت (Anhydrite)", "2.98", "5.05 (≈ 5)", "50.0"], ["سنگ نمک (Halite)", "2.04", "4.65 (≈ 4.5)", "67.0"], ["شیل (Shale)", "2.2 – 2.6", "≈ 3.5", "60 – 170"]]}, "notes": ["حضور باریت در گل حفاری (Z بالا) باعث افزایش شدید و کاذب PEF می‌شود.", "در سازندهای گازی، چگالی ظاهری &rho;_b کاهش یافته و تخلخل چگالی (&phi;_D) بیشتر از مقدار واقعی خوانده می‌شود."], "calc": {"title": "ماشین‌حساب تخلخل چگالی (Density Porosity)", "fields": [{"id": "rhob", "label": "چگالی قرائت‌شده ρb (g/cc)", "val": 2.38}, {"id": "rhoma", "label": "چگالی ماتریکس (2.65 / 2.71 / 2.87)", "val": 2.71}, {"id": "rhof", "label": "چگالی سیال ρf (1.0 / 1.1 آب شور)", "val": 1.0}], "fn": "const phid=(v.rhoma-v.rhob)/(v.rhoma-v.rhof)*100; return `تخلخل چگالی φ_D = <b>${phid.toFixed(2)}%</b>`;"}}, {"id": "wlg-6", "subject": "Well Logging", "tag": "لاگ‌های تخلخل (صوتی، چگالی، نوترون)", "title": "Neutron Log & Gas Crossover (Butterfly Effect) — لاگ نوترون و اثر متقاطع گاز", "formula": "&phi;<sub>ND,gas</sub> &approx; &radic;[ (&phi;<sub>N</sub>² + &phi;<sub>D</sub>²) / 2 ] &nbsp;&nbsp;|&nbsp;&nbsp; Shale: &phi;<sub>N</sub> &gt;&gt; &phi;<sub>D</sub> &nbsp;|&nbsp; Gas: &phi;<sub>D</sub> &gt; &phi;<sub>N</sub>", "units": "واحد استاندارد کالیبراسیون: معادل تخلخل آهک (Limestone Porosity Units)", "keyPoint": "در زون گازی، شاخص هیدروژن (HI) پایین گاز باعث می‌شود لاگ نوترون تخلخل را کمتر از واقع (&phi;_N پایین) و لاگ چگالی تخلخل را بیشتر از واقع (&phi;_D بالا) نشان دهد؛ نتیجه آن جدایش معکوس و اثر پروانه‌ای (Gas Crossover / Football Effect) است.", "svg": "<svg viewBox='0 0 380 150' class='w-full max-w-md mx-auto bg-white rounded-lg border border-slate-200 p-2'><text x='190' y='15' font-size='10' font-weight='bold' text-anchor='middle' fill='#0f172a'>پروفیل ترکیبی چگالی-نوترون (تخلخل از راست به چپ زیاد می‌شود)</text><path d='M 270,25 L 260,55 Q 290,72 285,88 L 260,105 L 265,135' fill='none' stroke='#2563eb' stroke-width='2.2'/><path d='M 265,25 L 255,55 Q 190,72 195,88 L 255,105 L 260,135' fill='none' stroke='#dc2626' stroke-width='2.2' stroke-dasharray='5,3'/><path d='M 258,55 Q 290,72 285,88 L 258,105 Q 190,88 195,72 Z' fill='rgba(250,204,21,0.45)'/><text x='235' y='83' font-size='9.5' font-weight='bold' text-anchor='middle' fill='#92400e'>GAS EFFECT (φD &gt; φN)</text><text x='145' y='65' font-size='9' fill='#dc2626'>φ_D (Density)</text><text x='325' y='65' font-size='9' fill='#2563eb'>φ_N (Neutron)</text><text x='75' y='132' font-size='8.5' fill='#475569'>30% &larr; Porosity &rarr; 0%</text></svg>", "notes": ["در شیل، آب پیوندی رس باعث افزایش شدید قرائت نوترون می‌شود (&phi;_N >> &phi;_D) که به آن اثر شیل می‌گویند.", "در مقایسه دو ابزار نوترون: SNP قدیمی تک‌آشکارساز و حساس به ضخامت کیک گل است؛ CNL جدید دارای دو آشکارساز بوده و اثر چاه و کیک گل را تا حد زیادی حذف می‌کند."]}, {"id": "wlg-7", "subject": "Well Logging", "tag": "ارزیابی پتروفیزیکی", "title": "Archie Sw, Sxo & Movable Hydrocarbon — اشباع آب، ناحیه شسته‌شده و هیدروکربن متحرک", "formula": "S<sub>w</sub> = [ (a &middot; R<sub>w</sub>) / (&phi;<sup>m</sup> &middot; R<sub>t</sub>) ]<sup>1/n</sup> &nbsp;&nbsp;|&nbsp;&nbsp; MOS = S<sub>xo</sub> - S<sub>w</sub> &nbsp;&nbsp;|&nbsp;&nbsp; BVW = &phi; &middot; S<sub>w</sub>", "units": "هیدروکربن درجا: S<sub>h</sub> = 1 - S<sub>w</sub> &nbsp;|&nbsp; هیدروکربن باقیمانده: S<sub>hr</sub> = 1 - S<sub>xo</sub>", "keyPoint": "حاصل‌ضرب تخلخل در اشباع آب (BVW = &phi; &middot; S_w) در سازند همگن در حالت آب تقلیل‌ناپذیر (S_wir) مقدار ثابتی است (Buckles Plot) و نشان می‌دهد چاه تولید آب نخواهد داشت.", "calc": {"title": "ماشین‌حساب ارزیابی پتروفیزیکی (Sw, Sxo, MOS, BVW)", "fields": [{"id": "phi", "label": "تخلخل φ (کسر)", "val": 0.2}, {"id": "rw", "label": "Rw (Ω·m)", "val": 0.04}, {"id": "rt", "label": "Rt (Ω·m)", "val": 16.0}, {"id": "rmf", "label": "Rmf (Ω·m)", "val": 0.35}, {"id": "rxo", "label": "Rxo (Ω·m)", "val": 24.0}], "fn": "const f=1/Math.pow(v.phi,2); const sw=Math.sqrt(f*v.rw/v.rt); const sxo=Math.sqrt(f*v.rmf/v.rxo); const mos=sxo-sw; const bvw=v.phi*sw; return `Sw = <b>${(sw*100).toFixed(1)}%</b> | Sxo = <b>${(sxo*100).toFixed(1)}%</b><br>هیدروکربن متحرک (MOS) = <b>${(mos*100).toFixed(1)}%</b> | BVW = <b>${bvw.toFixed(4)}</b>`;"}}, {"id": "wlg-8", "subject": "Well Logging", "tag": "ابزارهای ویژه و محیط چاه", "title": "Caliper Log, NMR (CMR), EPT & Formation Testers — لاگ قطرچاه، NMR و آزمایشگرهای سازند", "formula": "SDR (NMR k): k = 4 &middot; &phi;<sup>4</sup> &middot; T<sub>2,lm</sub>² &nbsp;&nbsp;|&nbsp;&nbsp; Timur-Coates: k = 10<sup>4</sup> &phi;<sup>4</sup> (FFI / BVI)²", "units": "تفسیر قطر چاه (Caliper) و برش‌های زمانی T2 در لاگ رزونانس مغناطیسی هسته‌ای (NMR)", "keyPoint": "لاگ NMR تنها ابزار چاه‌نگاری است که تخلخل کل و موثر (مستقل از لیتولوژی ماتریکس)، توزیع اندازه منافذ و تراوایی را مستقیماً از رفتار پروتون‌های هیدروژن تخمین می‌زند.", "table": {"headers": ["ابزار / پارامتر", "وضعیت / محدوده عددی", "تفسیر زمین‌شناسی و مهندسی"], "rows": [["Caliper: On Gauge (d_h = d_bit)", "قطر برابر مته", "سازند متراکم و ناتراوا (آهک/ماسه متراکم، آذرین، دگرگونی)."], ["Caliper: Smaller than Bit", "d_h < d_bit", "تشکیل کیک گل (Mud Cake) در سازند متخلخل و تراوا، یا تورم شیل (Swelling Shale)."], ["Caliper: Larger than Bit", "d_h > d_bit", "ریزش دیواره (Washout/Caving) در شیل‌های شکننده/ماسه‌های سست، یا انحلال نمک (Halite)."], ["NMR T₂ Cutoff", "< 0.3 ms | 0.3–3 ms | 3–30 ms | 30–300 ms | 300–3000 ms", "به ترتیب: رس خشک | آب پیوندی رس (CBW) | آب موئینگی (BVI) | آب آزاد (FFI) | هیدروکربن سبک."], ["EPT (الکترومغناطیسی)", "فرکانس بالا (~1.1 GHz)", "اندازه‌گیری دی‌الکتریک آب برای تعیین S_xo در گل پایه روغنی یا آب با شوری نامعلوم."], ["RFT / MDT vs FT", "آزمایشگرهای سیمی", "MDT دقیق‌تر است؛ امکان پیش‌آزمایش متعدد، نمونه‌گیری چندگانه و تعیین گرادیان فشار سیالات (WOC/GOC) حین حفاری."]]}, "notes": ["لاگ شیب‌سنجی (Dipmeter / Inclinometer): تعیین زاویه و جهت شیب لایه‌ها نسبت به شمال مغناطیسی با ۴ بازوی مقاومتی هم‌زمان."]}];
+const STORAGE_KEY = 'pe_compendium_v2_data';
+
+let state = {
+  items: [],
+  favs: [],
+  currentSubject: null,
+  searchQuery: '',
+  selectedTag: 'ALL'
+};
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (Array.isArray(parsed.items) && parsed.items.length) {
+        state.items = parsed.items;
+        state.favs = Array.isArray(parsed.favs) ? parsed.favs : [];
+        return;
+      }
+    }
+  } catch(e) {}
+  state.items = JSON.parse(JSON.stringify(DEFAULT_ITEMS));
+  state.favs = [];
+}
+
+function saveState() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify({ items: state.items, favs: state.favs }));
+}
+
+function goHome() {
+  state.currentSubject = null;
+  state.searchQuery = '';
+  state.selectedTag = 'ALL';
+  render();
+}
+
+function openSubject(subjId) {
+  state.currentSubject = subjId;
+  state.searchQuery = '';
+  state.selectedTag = 'ALL';
+  render();
+}
+
+function toggleFav(id) {
+  const idx = state.favs.indexOf(id);
+  if (idx >= 0) state.favs.splice(idx, 1);
+  else state.favs.push(id);
+  saveState();
+  render();
+}
+
+function toggleDetails(id) {
+  const el = document.getElementById('det-' + id);
+  const btn = document.getElementById('btn-det-' + id);
+  if (!el) return;
+  const isOpen = el.classList.toggle('open');
+  btn.innerHTML = isOpen ? 'بستن جزئیات ▴' : 'مشاهده جزئیات ▾';
+}
+
+function toggleCalc(id) {
+  const det = document.getElementById('det-' + id);
+  if (det && !det.classList.contains('open')) {
+    det.classList.add('open');
+    const btn = document.getElementById('btn-det-' + id);
+    if (btn) btn.innerHTML = 'بستن جزئیات ▴';
+  }
+  const cp = document.getElementById('calc-' + id);
+  if (cp) {
+    cp.classList.toggle('open');
+    runCalc(id);
+  }
+}
+
+function runCalc(id) {
+  const item = state.items.find(x => x.id === id);
+  if (!item || !item.calc) return;
+  const v = {};
+  item.calc.fields.forEach(f => {
+    const inp = document.getElementById(`ci-${id}-${f.id}`);
+    v[f.id] = inp ? parseFloat(inp.value) || 0 : f.val;
+  });
+  const outEl = document.getElementById('co-' + id);
+  try {
+    const fn = new Function('v', item.calc.fn);
+    outEl.innerHTML = fn(v);
+  } catch (e) {
+    outEl.innerHTML = 'خطا در محاسبه';
+  }
+}
+
+function toggleTagDropdown() {
+  const menu = document.getElementById('tagMenu');
+  if (menu) menu.classList.toggle('open');
+}
+
+function filterTagOptions(q) {
+  const opts = document.querySelectorAll('.tag-opt');
+  const ql = q.trim().toLowerCase();
+  opts.forEach(o => {
+    o.style.display = o.textContent.toLowerCase().includes(ql) ? 'block' : 'none';
+  });
+}
+
+function selectTag(tag) {
+  state.selectedTag = tag;
+  render();
+}
+
+function openEditModal(id) {
+  const item = state.items.find(x => x.id === id);
+  if (!item) return;
+  document.getElementById('modalTitle').textContent = 'ویرایش باکس';
+  document.getElementById('editId').value = item.id;
+  document.getElementById('editSubject').value = item.subject;
+  document.getElementById('fTitle').value = item.title;
+  document.getElementById('fTag').value = item.tag;
+  document.getElementById('fFormula').value = item.formula;
+  document.getElementById('fUnits').value = item.units;
+  document.getElementById('fKeyPoint').value = item.keyPoint || '';
+  document.getElementById('fNotes').value = (item.notes || []).join('\n');
+  document.getElementById('editModal').classList.add('open');
+}
+
+function openNewModal(subjId) {
+  document.getElementById('modalTitle').textContent = 'افزودن مورد جدید به ' + subjId;
+  document.getElementById('editId').value = '';
+  document.getElementById('editSubject').value = subjId;
+  document.getElementById('fTitle').value = '';
+  document.getElementById('fTag').value = 'نکته جدید';
+  document.getElementById('fFormula').value = '';
+  document.getElementById('fUnits').value = '';
+  document.getElementById('fKeyPoint').value = '';
+  document.getElementById('fNotes').value = '';
+  document.getElementById('editModal').classList.add('open');
+}
+
+function closeModal() {
+  document.getElementById('editModal').classList.remove('open');
+}
+
+function saveModal() {
+  const id = document.getElementById('editId').value;
+  const subj = document.getElementById('editSubject').value;
+  const title = document.getElementById('fTitle').value.trim();
+  if (!title) return alert('عنوان نمی‌تواند خالی باشد.');
+  const tag = document.getElementById('fTag').value.trim() || 'عمومی';
+  const formula = document.getElementById('fFormula').value.trim();
+  const units = document.getElementById('fUnits').value.trim();
+  const keyPoint = document.getElementById('fKeyPoint').value.trim();
+  const notes = document.getElementById('fNotes').value.split('\n').map(s => s.trim()).filter(Boolean);
+
+  if (id) {
+    const item = state.items.find(x => x.id === id);
+    if (item) {
+      item.title = title; item.tag = tag; item.formula = formula;
+      item.units = units; item.keyPoint = keyPoint; item.notes = notes;
+    }
+  } else {
+    state.items.unshift({
+      id: 'custom-' + Date.now(),
+      subject: subj,
+      tag, title, formula, units, keyPoint, notes
+    });
+  }
+  saveState();
+  closeModal();
+  render();
+}
+
+function exportBackup() {
+  const blob = new Blob([JSON.stringify({ items: state.items, favs: state.favs }, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'pe_notes_backup.json';
+  a.click();
+}
+
+function importBackup(ev) {
+  const file = ev.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = e => {
+    try {
+      const data = JSON.parse(e.target.result);
+      if (Array.isArray(data.items)) {
+        state.items = data.items;
+        state.favs = Array.isArray(data.favs) ? data.favs : [];
+        saveState();
+        render();
+        alert('بازیابی با موفقیت انجام شد.');
+      }
+    } catch(err) { alert('فایل نامعتبر است.'); }
+  };
+  reader.readAsText(file);
+}
+
+function resetDefaults() {
+  if (!confirm('آیا تمام ویرایش‌ها به حالت اولیه بازگردانده شوند؟')) return;
+  state.items = JSON.parse(JSON.stringify(DEFAULT_ITEMS));
+  state.favs = [];
+  saveState();
+  render();
+}
+
+function renderCard(item, showSubjBadge) {
+  const isFav = state.favs.includes(item.id);
+  let paramsHtml = '';
+  if (item.params && item.params.length) {
+    paramsHtml = `<div class="sub-panel">
+      <div class="sub-panel-title">📋 پارامترها و واحدها</div>
+      <table class="param-table">
+        <thead><tr><th>نماد</th><th>تعریف پارامتر</th><th>واحد</th></tr></thead>
+        <tbody>${item.params.map(p => `<tr><td class="sym-cell">${p[0]}</td><td>${p[1]}</td><td class="unit-cell">${p[2]}</td></tr>`).join('')}</tbody>
+      </table>
+    </div>`;
+  }
+  let svgHtml = item.svg ? `<div class="sub-panel"><div class="sub-panel-title">📈 نمودار / شماتیک فنی</div>${item.svg}</div>` : '';
+  let tableHtml = '';
+  if (item.table) {
+    tableHtml = `<div class="sub-panel">
+      <div class="sub-panel-title">📊 جدول مقایسه و مشخصات</div>
+      <div style="overflow-x:auto"><table class="data-table">
+        <thead><tr>${item.table.headers.map(h => `<th>${h}</th>`).join('')}</tr></thead>
+        <tbody>${item.table.rows.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody>
+      </table></div>
+    </div>`;
+  }
+  let notesHtml = (item.notes && item.notes.length) ? `<div class="sub-panel">
+    <div class="sub-panel-title">📖 توضیحات تکمیلی و نکات عملیاتی</div>
+    <ul class="notes-list">${item.notes.map(n => `<li>${n}</li>`).join('')}</ul>
+  </div>` : '';
+
+  let calcHtml = '';
+  let calcBtn = '';
+  if (item.calc) {
+    calcBtn = `<button class="footer-link footer-calc" onclick="toggleCalc('${item.id}')">🧮 ماشین‌حساب</button>`;
+    calcHtml = `<div class="calc-panel" id="calc-${item.id}">
+      <div class="sub-panel-title" style="color:#1e3a8a">🧮 ${item.calc.title}</div>
+      <div class="calc-grid">
+        ${item.calc.fields.map(f => `<div class="calc-field"><label>${f.label}</label><input type="number" step="any" id="ci-${item.id}-${f.id}" value="${f.val}" oninput="runCalc('${item.id}')"></div>`).join('')}
+      </div>
+      <div class="calc-out" id="co-${item.id}"></div>
+    </div>`;
+  }
+
+  return `<div class="note-card">
+    <div class="card-top">
+      <div class="card-meta-row">
+        <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
+          <span class="pill-tag">${item.tag}</span>
+          ${showSubjBadge ? `<span class="subj-badge">${item.subject}</span>` : ''}
+        </div>
+        <div class="card-actions">
+          <button class="icon-btn" title="ویرایش" onclick="openEditModal('${item.id}')">✏️</button>
+          <button class="icon-btn ${isFav ? 'fav-active' : ''}" onclick="toggleFav('${item.id}')">${isFav ? '♥' : '♡'}</button>
+        </div>
+      </div>
+      <div class="card-title">${item.title}</div>
+      ${item.formula ? `<div class="formula-box">${item.formula}</div>` : ''}
+      ${item.units ? `<div class="units-line">${item.units}</div>` : ''}
+    </div>
+    <div class="card-details" id="det-${item.id}">
+      ${item.keyPoint ? `<div class="sub-panel"><div class="sub-panel-title">🔖 نکته کلیدی</div><div class="key-point-text">${item.keyPoint}</div></div>` : ''}
+      ${paramsHtml}
+      ${svgHtml}
+      ${tableHtml}
+      ${notesHtml}
+      ${calcHtml}
+    </div>
+    <div class="card-footer">
+      <button class="footer-link" id="btn-det-${item.id}" onclick="toggleDetails('${item.id}')">مشاهده جزئیات ▾</button>
+      ${calcBtn}
+    </div>
+  </div>`;
+}
+
+function render() {
+  const app = document.getElementById('app');
+  if (!state.currentSubject) {
+    app.innerHTML = `<div class="home-grid">${SUBJECTS.map(s => {
+      const cnt = s.id === 'Favourite' ? state.favs.length : state.items.filter(x => x.subject === s.id).length;
+      return `<div class="subject-tile" style="--tile-color:${s.color}" onclick="openSubject('${s.id}')">
+        <div>
+          <div class="tile-top">
+            <span class="tile-icon">${s.icon}</span>
+            <span class="tile-count">${cnt} مورد</span>
+          </div>
+          <div class="tile-en">${s.name}</div>
+          <div class="tile-fa">${s.fa}</div>
+        </div>
+        <div class="tile-desc">${s.desc}</div>
+      </div>`;
+    }).join('')}</div>`;
+    return;
+  }
+
+  const subjMeta = SUBJECTS.find(s => s.id === state.currentSubject);
+  const isFavSheet = state.currentSubject === 'Favourite';
+  let baseItems = isFavSheet ? state.items.filter(x => state.favs.includes(x.id)) : state.items.filter(x => x.subject === state.currentSubject);
+
+  const tags = ['ALL', ...Array.from(new Set(baseItems.map(x => x.tag)))];
+  const q = state.searchQuery.trim().toLowerCase();
+  const filtered = baseItems.filter(x => {
+    const matchTag = state.selectedTag === 'ALL' || x.tag === state.selectedTag;
+    const hay = `${x.title} ${x.tag} ${x.formula} ${x.units} ${x.keyPoint || ''} ${(x.notes || []).join(' ')}`.toLowerCase();
+    const matchQ = !q || hay.includes(q);
+    return matchTag && matchQ;
+  });
+
+  app.innerHTML = `
+    <div class="sheet-header">
+      <div>
+        <div style="font-size:1.2rem; font-weight:800; color:${subjMeta.color}">${subjMeta.icon} ${subjMeta.name} — ${subjMeta.fa}</div>
+        <div style="font-size:0.82rem; color:var(--muted)">${subjMeta.desc} (${filtered.length} از ${baseItems.length} مورد)</div>
+      </div>
+      <div style="display:flex; gap:8px;">
+        ${!isFavSheet ? `<button class="btn btn-primary" onclick="openNewModal('${state.currentSubject}')">➕ افزودن مورد جدید</button>` : ''}
+        <button class="btn" onclick="goHome()">بازگشت به شیت‌ها ↩</button>
+      </div>
+    </div>
+    <div class="filters-row">
+      <input type="text" class="search-input" placeholder="جستجو در عنوان، فرمول، مفاهیم و نکات..." value="${state.searchQuery.replace(/"/g, '&quot;')}" oninput="state.searchQuery=this.value; renderPreserveFocus()">
+      <div class="tag-dropdown">
+        <button class="tag-dropdown-btn" onclick="toggleTagDropdown()">
+          <span>🏷️ تگ: ${state.selectedTag === 'ALL' ? 'همه مباحث' : state.selectedTag}</span>
+          <span>▾</span>
+        </button>
+        <div class="tag-dropdown-menu" id="tagMenu">
+          <input type="text" class="tag-search" placeholder="جستجوی تگ..." oninput="filterTagOptions(this.value)">
+          ${tags.map(t => `<div class="tag-opt ${state.selectedTag===t?'active':''}" onclick="selectTag('${t.replace(/'/g,"\'")}')">${t==='ALL'?'همه مباحث':t}</div>`).join('')}
+        </div>
+      </div>
+    </div>
+    ${filtered.length ? `<div class="cards-grid">${filtered.map(item => renderCard(item, isFavSheet)).join('')}</div>` : `<div class="empty-state">${isFavSheet ? 'هنوز موردی را با آیکون ♡ به علاقه‌مندی‌ها اضافه نکرده‌اید.' : 'موردی با این فیلتر یافت نشد.'}</div>`}
+  `;
+}
+
+function renderPreserveFocus() {
+  const active = document.activeElement;
+  const pos = active && active.selectionStart;
+  render();
+  const inp = document.querySelector('.search-input');
+  if (inp) {
+    inp.focus();
+    if (typeof pos === 'number') inp.setSelectionRange(pos, pos);
+  }
+}
+
+document.addEventListener('click', e => {
+  if (!e.target.closest('.tag-dropdown')) {
+    const m = document.getElementById('tagMenu');
+    if (m) m.classList.remove('open');
+  }
+});
+
+loadState();
+render();
+</script>
+</body>
+</html>
